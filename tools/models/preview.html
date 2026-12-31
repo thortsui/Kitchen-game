@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three'; import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'; import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'; import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const R = new T.WebGLRenderer({canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true}); R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+const S = new T.Scene(); S.background = new T.Color('#dfe6e4'); S.environment = new T.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture; S.environmentIntensity = .45; S.add(new T.HemisphereLight('#fff6ea', '#c9b59c', 1)); const sun = new T.DirectionalLight('#ffe9cc', 2.4); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.normalBias = .01; S.add(sun, sun.target);
+const floor = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshStandardMaterial({color: '#cfc8b8', roughness: 1})); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; S.add(floor);
+const L = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+/** o = {az, el, tint:{材質:[r,g,b]}, axis, extra:[{file,p:[x,y,z],r}], zoom} */
+window.shot = async (file, w, h, o = {}) => {
+  const G = new T.Group(), add = async (f, p, r, s) => { const g = (await L.loadAsync('/' + f)).scene; if (p) g.position.set(...p); if (r) g.rotation.set(...r); if (s) [].concat(s).length > 1 ? g.scale.set(...s) : g.scale.setScalar(s); G.add(g); return g; }, g = await add(file); for (const e of o.extra || []) await add(e.file, e.p, e.r, e.s);
+  let tris = 0; G.traverse(m => { if (!m.isMesh) return; m.frustumCulled = false; m.castShadow = m.receiveShadow = true; tris += m.geometry.index.count / 3; if (o.tint?.[m.material.name]) m.material.color.setRGB(...o.tint[m.material.name]); });
+  S.add(G); G.updateMatrixWorld(true); const B = new T.Box3().setFromObject(G, true), c = B.getCenter(new T.Vector3()), r = B.getSize(new T.Vector3()).length() / 2, ax = o.axis ? new T.AxesHelper(r * 1.2) : null; if (ax) S.add(ax);
+  floor.scale.setScalar(r * 40); floor.position.set(c.x, B.min.y - r * .002, c.z); floor.visible = !(o.el < 0); sun.position.copy(c).add(new T.Vector3(-1.2, 2.2, 1.6).multiplyScalar(r * 1.5)); sun.target.position.copy(c); const q = sun.shadow.camera; q.left = q.bottom = -r * 1.4; q.right = q.top = r * 1.4; q.near = r * .1; q.far = r * 9; q.updateProjectionMatrix();
+  R.setSize(w, h, false); const cam = new T.PerspectiveCamera(28, w / h, r * .02, r * 50), az = o.az ?? .6, el = o.el ?? .5, D = new T.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)); cam.position.copy(c).addScaledVector(D, r / Math.sin(14 * Math.PI / 180) * (o.zoom || .95)); cam.lookAt(c); R.render(S, cam); const url = R.domElement.toDataURL('image/webp', .9);
+  S.remove(G); if (ax) S.remove(ax); return {url, tris, size: B.getSize(new T.Vector3()).toArray()};
+}; window.ready = 1;
+</script>

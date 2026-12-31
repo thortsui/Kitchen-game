@@ -1,0 +1,49 @@
+<!doctype html><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script type="module">
+// 用專案的模型拍徽章、圖示、首頁背景。由 art.mjs 開啟，不是遊戲的一部分。
+import * as T from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'; import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'; import { clone } from 'three/addons/utils/SkeletonUtils.js';
+const R = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); R.toneMapping = T.ACESFilmicToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.setClearColor(0, 0);
+const env = new T.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture, L = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), man = await (await fetch('/assets/models/manifest.json')).json(), got = {};
+/** 一件模型。o：p 位置、r 角度、s 縮放、cook、color 某個材質換色、bones 轉骨頭 */
+async function get(k, o = {}) {
+  const src = got[k] ||= (await L.loadAsync('/assets/models/' + man[k].file)).scene, g = clone(src), tint = o.cook && man[k].tint?.[o.cook]; g.position.set(...(o.p || [0, 0, 0])); g.rotation.set(...(o.r || [0, 0, 0])); g.scale.setScalar(o.s || 1);
+  g.traverse(m => { if (!m.isMesh) return; m.frustumCulled = false; m.castShadow = m.receiveShadow = true; const c = tint?.[m.material.name] || o.color?.[m.material.name]; if (c) { m.material = m.material.clone(); typeof c === 'string' ? m.material.color.set(c) : m.material.color.setRGB(...c); } });
+  for (const b in o.bones || {}) g.traverse(q => { if (q.name === b) q.rotation.set(...o.bones[b]); }); return g;
+}
+/** 拍一張。o：list [[模型, 選項]…]、cam、at、fov、sun、bright、shadow 陰影範圍 */
+async function shoot(w, h, o) {
+  const S = new T.Scene(); S.environment = env; S.environmentIntensity = .5; S.add(new T.HemisphereLight('#fff8ee', '#d9c2a4', 1.1)); const sun = new T.DirectionalLight('#ffeccf', o.sun || 2.4), n = o.shadow || 1; sun.position.set(...(o.from || [-1.2, 2.4, 2])).multiplyScalar(n * 2); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.normalBias = .01; Object.assign(sun.shadow.camera, { left: -n, right: n, top: n, bottom: -n, near: .01, far: n * 12 }); if (o.at) { sun.target.position.set(...o.at); sun.position.add(sun.target.position); } S.add(sun, sun.target);
+  for (const [k, q] of o.list) S.add(await get(k, q)); const c = new T.PerspectiveCamera(o.fov || 28, w / h, .01, 60); c.position.set(...o.cam); c.lookAt(...o.at); R.toneMappingExposure = o.bright || 1.1; R.setPixelRatio(1); R.setSize(w, h, false); R.render(S, c); const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(R.domElement, 0, 0); return cv;
+}
+const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h || w; return [c, c.getContext('2d')]; };
+const burger = [['bun_bottom', { p: [0, 0, 0], s: 1.04 }], ['patty', { p: [0, .021, 0], cook: 'cooked', s: 1.06 }], ['cheese_slice', { p: [0, .049, 0], r: [0, .7, 0], s: 1.08 }], ['patty', { p: [0, .06, 0], cook: 'cooked', s: 1.06 }], ['tomato_chopped', { p: [0, .083, 0], s: .95 }], ['lettuce_chopped', { p: [0, .102, 0], s: 1.02 }], ['bun_top', { p: [0, .142, 0], s: 1.12 }]];
+/** 徽章裡的東西：後面交叉的菜刀和平底鍋，中間廚師，前面雙層漢堡 */
+async function stuff(N) {
+  const [c, g] = canvas(N), put = (im, x, y, w, rot = 0, h = w) => { g.save(); g.translate(x * N, y * N); g.rotate(rot); g.shadowColor = 'rgba(60,36,20,.32)'; g.shadowBlur = N * .02; g.shadowOffsetY = N * .01; g.drawImage(im, -w * N / 2, -h * N / 2, w * N, h * N); g.restore(); };
+  const top = { from: [-1, 2.4, 1], cam: [0, 1.6, .01], at: [0, 0, 0], fov: 22, shadow: .4 }, pan = await shoot(1000, 1000, { ...top, list: [['pan', { p: [-.11, 0, 0] }]] }), knife = await shoot(1000, 1000, { ...top, list: [['knife', { p: [0, 0, 0] }]] });
+  put(pan, .755, .4, .56, -.95 + Math.PI); put(knife, .245, .4, .66, .95);
+  const chef = await shoot(1200, 1200, { list: [['chef', { color: { tint: '#ffffff' } }]], cam: [0, 1.5, 3.1], at: [0, 1.36, 0], fov: 19, shadow: 1.4, from: [-1, 1.6, 2.6], bright: 1.2 }); { const g = chef.getContext('2d'), m = g.createRadialGradient(620, 582, 8, 620, 582, 44); m.addColorStop(0, '#ebe5de'); m.addColorStop(.7, '#ebe5de'); m.addColorStop(1, 'rgba(235,229,222,0)'); g.globalCompositeOperation = 'source-atop'; g.fillStyle = m; g.fillRect(570, 545, 100, 90); } /* 帽子上原本冰淇淋店的小圖案蓋掉 */ put(chef, .5, .43, .92);
+  const bg = await shoot(1200, 1200, { list: [['plate', { p: [0, -.02, 0], s: 1.05 }], ...burger], cam: [0, .3, .95], at: [0, .075, 0], fov: 23, shadow: .35, bright: 1.18, from: [-1, 2, 2.4] }); put(bg, .5, .815, .5); return c;
+}
+/** 圓底：木框、薄荷綠、放射光條 */
+function disc(g, N, full) {
+  g.save(); g.translate(N / 2, N / 2); const r = N / 2; if (!full) { const w = g.createLinearGradient(0, -r, 0, r); w.addColorStop(0, '#e9b878'); w.addColorStop(1, '#b9793c'); g.fillStyle = w; g.beginPath(); g.arc(0, 0, r * .985, 0, 7); g.fill(); g.fillStyle = '#fff6e2'; g.beginPath(); g.arc(0, 0, r * .905, 0, 7); g.fill(); g.beginPath(); g.arc(0, 0, r * .865, 0, 7); g.clip(); }
+  const m = g.createRadialGradient(0, -r * .1, 0, 0, 0, r * 1.45); m.addColorStop(0, '#c5ecd8'); m.addColorStop(.55, '#86cdae'); m.addColorStop(1, '#4fa585'); g.fillStyle = m; g.fillRect(-r, -r, N, N); g.fillStyle = 'rgba(255,255,255,.2)'; for (let i = 0; i < 12; i++) { g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, r * 1.6, i * Math.PI / 6 + .1, i * Math.PI / 6 + .36); g.fill(); } g.restore();
+}
+const url = (c, t = 'image/png', q) => c.toDataURL(t, q), fit = (c, n) => { let a = c; while (a.width > n * 2) { const [b, g] = canvas(a.width / 2 | 0, a.height / 2 | 0); g.imageSmoothingQuality = 'high'; g.drawImage(a, 0, 0, b.width, b.height); a = b; } const [b, g] = canvas(n); g.imageSmoothingQuality = 'high'; g.drawImage(a, 0, 0, n, n); return b; };
+window.badge = async () => {
+  const N = 1024, s = await stuff(N), [c, g] = canvas(N); disc(g, N); g.save(); g.beginPath(); g.arc(N / 2, N / 2, N * .4325, 0, 7); g.rect(0, 0, N, N * .5); g.clip(); g.drawImage(s, N * .06, N * .035, N * .88, N * .88); g.restore();
+  const sq = k => { const [c, g] = canvas(N); disc(g, N, true); const w = N * k; g.drawImage(s, (N - w) / 2, (N - w) / 2 + N * .01, w, w); return c; }, any = sq(1), mask = sq(.8), round = (() => { const [c, g] = canvas(N); g.beginPath(); g.roundRect(0, 0, N, N, N * .2); g.clip(); g.drawImage(any, 0, 0); return c; })();
+  return { 'badge.webp': url(fit(c, 480), 'image/webp', .9), 'icon-64.png': url(fit(round, 64)), 'icon-192.png': url(fit(round, 192)), 'icon-512.png': url(fit(round, 512)), 'maskable-192.png': url(fit(mask, 192)), 'maskable-512.png': url(fit(mask, 512)), 'apple-touch-icon.png': url(fit(any, 180)) };
+};
+/** 首頁背景：一面廚房牆 */
+window.scene = async (w, h, o = {}) => {
+  const l = []; for (const [i, k] of ['wall_tile_window', 'wall_tile', 'wall_tile_peg', 'wall_tile', 'wall_tile_window', 'wall_tile'].entries()) l.push([k, { p: [-5 + i * 2, 0, -.45] }]); for (let x = -6; x <= 6; x += 2) for (const z of [.6, 2.6, 4.6]) l.push(['floor_tile', { p: [x, -.1, z] }]);
+  l.push(['fridge', { p: [-2.5, 0, 0] }], ['counter', { p: [-1.5, 0, 0] }], ['stove', { p: [-.5, 0, 0] }], ['stove', { p: [.5, 0, 0] }], ['counter', { p: [1.5, 0, 0] }], ['sink', { p: [2.5, 0, 0] }], ['counter', { p: [3.5, 0, 0] }], ['counter', { p: [-3.5, 0, 0] }], ['counter', { p: [-4.5, 0, 0] }], ['counter', { p: [4.5, 0, 0] }], ['hood', { p: [-.5, 1.75, -.1] }], ['hood', { p: [.5, 1.75, -.1] }],
+    ['pan', { p: [-.7, .94, .12], r: [0, -1.2, 0] }], ['pot', { p: [-.3, .94, .12] }], ['pot', { p: [.3, .94, .12] }], ['pan', { p: [.7, .94, .12], r: [0, -1.9, 0] }], ['crate_tomato', { p: [1.5, .9, .02] }], ['crate_lettuce', { p: [-1.5, .9, .02] }], ['crate_potato', { p: [3.5, .9, 0] }], ['crate_bun', { p: [-3.6, .9, 0] }],
+    ...[-2.5, -1.5, -.5, .5, 1.5, 2.5].map((x, i, a) => [i && i < a.length - 1 ? 'island_mid' : 'island_end', { p: [x, 0, 2], r: [0, i ? 0 : Math.PI, 0] }]), ['board', { p: [-.55, .9, 2.12], r: [0, .2, 0] }], ['tomato_whole', { p: [-.55, .92, 2.12], s: 1.2 }], ['knife', { p: [-.15, .9, 2.2], r: [0, 1.2, 0] }], ['bowl', { p: [1.25, .9, 2.05] }], ['plate', { p: [.55, .9, 2.15] }], ...burger.map(([k, q]) => [k, { ...q, p: [.55, .915 + q.p[1], 2.15] }]), ['lettuce_whole', { p: [-1.15, .9, 2.05], s: 1.15 }], ['cheese_slice', { p: [.95, .9, 2.3] }], ['tomato_whole', { p: [-.95, .9, 2.3], s: 1.15 }]);
+  return url(await shoot(w, h, { list: l, cam: o.cam || [0, 1.75, 5.6], at: o.at || [0, 1.25, 0], fov: o.fov || 34, shadow: 5, from: [-.7, 1.7, 1.5], bright: 1.22, sun: 2.1 }), 'image/webp', .82);
+};
+window.ready = 1;
+</script>

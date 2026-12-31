@@ -1,0 +1,2864 @@
+{
+ "lettuce_whole": {
+  "file": "lettuce_whole.glb",
+  "source": "food_sweet/fs_cabbage",
+  "own": false,
+  "label": "蔬菜（整顆）",
+  "size": [
+   0.221,
+   0.155,
+   0.23
+  ],
+  "rotY": 0,
+  "tris": 2799,
+  "bytes": 85836,
+  "materials": [
+   "food",
+   "stem"
+  ],
+  "tint": {
+   "cooked": {
+    "food": [
+     1.729,
+     1.425,
+     0.863
+    ]
+   },
+   "burnt": {
+    "food": [
+     0.166,
+     0.093,
+     0.21
+    ]
+   }
+  },
+  "note": ""
+ },
+ "tomato_whole": {
+  "file": "tomato_whole.glb",
+  "source": "food_sweet/fs_tomato",
+  "own": false,
+  "label": "番茄（整顆）",
+  "size": [
+   0.108,
+   0.102,
+   0.102
+  ],
+  "rotY": 0,
+  "tris": 2280,
+  "bytes": 60088,
+  "materials": [
+   "food",
+   "leaf"
+  ],
+  "tint": {
+   "cooked": {
+    "food": [
+     0.895,
+     1.345,
+     0.667
+    ]
+   },
+   "burnt": {
+    "food": [
+     0.058,
+     0.286,
+     0.445
+    ]
+   }
+  },
+  "note": ""
+ },
+ "potato_whole": {
+  "file": "potato_whole.glb",
+  "source": "fruit/fruit_potato_sack",
+  "own": false,
+  "label": "馬鈴薯（整顆）",
+  "size": [
+   0.112,
+   0.078,
+   0.09
+  ],
+  "rotY": 0,
+  "tris": 680,
+  "bytes": 24356,
+  "materials": [
+   "food"
+  ],
+  "tint": {
+   "cooked": {
+    "food": [
+     2.562,
+     2.244,
+     1.153
+    ]
+   },
+   "burnt": {
+    "food": [
+     0.12,
+     0.151,
+     0.285
+    ]
+   }
+  },
+  "note": ""
+ },
+ "chicken_whole": {
+  "file": "chicken_whole.glb",
+  "source": "meat_sea/meat_sea_chicken_cuts",
+  "own": false,
+  "label": "雞胸（整塊）",
+  "size": [
+   0.185,
+   0.035,
+   0.101
+  ],
+  "rotY": 0,
+  "tris": 1304,
+  "bytes": 30884,
+  "materials": [
+   "food"
+  ],
+  "tint": {
+   "cooked": {
+    "food": [
+     0.864,
+     0.83,
+     0.232
+    ]
+   },
+   "burnt": {
+    "food": [
+     0.045,
+     0.063,
+     0.053
+    ]
+   }
+  },
+  "note": ""
+ },
+ "beef_whole": {
+  "file": "beef_whole.glb",
+  "source": "state_food/state_food_steak_raw",
+  "own": false,
+  "label": "牛排（整塊）",
+  "size": [
+   0.197,
+   0.028,
+   0.123
+  ],
+  "rotY": 0,
+  "tris": 2798,
+  "bytes": 35604,
+  "materials": [
+   "food",
+   "fat"
+  ],
+  "tint": {
+   "cooked": {
+    "food": [
+     0.654,
+     1.3,
+     0.69
+    ],
+    "fat": [
+     0.872,
+     0.418,
+     0.206
+    ]
+   },
+   "burnt": {
+    "food": [
+     0.078,
+     0.247,
+     0.246
+    ],
+    "fat": [
+     0.047,
+     0.036,
+     0.033
+    ]
+   }
+  },
+  "note": "材質 food 是瘦肉、fat 是油脂，兩個都要套色。"
+ },
+ "lettuce_chopped": {
+  "file": "lettuce_chopped.glb",
+  "source": [
+   "tools/models/handmade.mjs"
+  ],
+  "own": true,
+  "label": "蔬菜碎",
+  "size": [
+   0.172,
+   0.068,
+   0.165
+  ],
+  "rotY": 0,
+  "tris": 2800,
+  "bytes": 26492,
+  "materials": [
+   "food"
+  ],
+  "tint": {
+   "cooked": {
+    "food": [
+     0.855,
+     0.641,
+     0.429
+    ]
+   },
+   "burnt": {
+    "food": [
+     0.082,
+     0.042,
+     0.104
+    ]
+   }
+  },
+  "note": ""
+ },
+ "lettuce_mashed": {
+  "file": "lettuce_mashed.glb",
+  "source": [
+   "tools/models/handmade.mjs"
+  ],
+  "own": true,
+  "label": "蔬菜泥",
+  "size": [
+   0.164,
+   0.031,
+   0.172
+  ],
+  "rotY": 0,
+  "tris": 2144,
+  "bytes": 18228,
+  "materials": [
+   "food"
+  ],
+  "tint": {
+   "cooked": {
+    "food": [
+     1.034,
+     0.725,
+     0.606
+    ]
+   },
+   "burnt": {
+    "food": [
+     0.099,
+     0.047,
+     0.147
+    ]
+   }
+  },
+  "note": ""
+ },
+ "tomato_chopped": {
+  "file": "tomato_chopped.glb",
+  "source": [
+   "tools/models/handmade.mjs"
+  ],
+  "own": true,
+  "label": "番茄碎",
+  "size": [
+   0.139,
+   0.072,
+   0.125
+  ],
+  "rotY": 0,
+  "tris": 2800,
+  "bytes": 24780,
+  "materials": [
+   "food"
+  ],
+  "tint": {
+   "cooked": {
+    "food": [
+     0.586,
+     0.208,
+     0.116
+    ]
+   },
+   "burnt": {
+    "food": [
+     0.038,
+     0.044,
+     0.077
+    ]
+   }
+  },
+  "note": ""
+ },
+ "tomato_mashed": {
+  "file": "tomato_mashed.glb",
+  "source": [
+   "tools/models/handmade.mjs"
+  ],
+  "own": true,
+  "label": "番茄泥",
+  "size": [
+   0.182,
+   0.025,
+   0.162
+  ],
+  "rotY": 0,
+  "tris": 2576,
+  "bytes": 20712,
+  "materials": [
+   "food"
+  ],
+  "tint": {
+   "cooked": {
+    "food": [
+     0.639,
+     0.255,
+     0.146
+    ]
+   },
+   "burnt": {
+    "food": [
+     0.041,
+     0.054,
+     0.097
+    ]
+   }
+  },
+  "note": ""
+ },
+ "potato_chopped": {
+  "file": "potato_chopped.glb",
+  "source": [
+   "tools/models/handmade.mjs"
+  ],
+  "own": true,
+  "label": "馬鈴薯碎",
+  "size": [
+   0.142,
+   0.076,
+   0.137
+  ],
+  "rotY": 0,
+  "tris": 1728,
+  "bytes": 16936,
+  "materials": [
+   "food"
+  ],
+  "tint": {
+   "cooked": {
+    "food": [
+     1.041,
+     0.813,
+     0.502
+    ]
+   },
+   "burnt": {
+    "food": [
+     0.041,
+     0.04,
+     0.095
+    ]
+   }
+  },
+  "note": ""
+ },
+ "potato_mashed": {
+  "file": "potato_mashed.glb",
+  "source": [
+   "tools/models/handmade.mjs"
+  ],
+  "own": true,
+  "label": "馬鈴薯泥",
+  "size": [
+   0.162,
+   0.052,
+   0.154
+  ],
+  "rotY": 0,
+  "tris": 1568,
+  "bytes": 13416,
+  "materials": [
+   "food"
+  ],
+  "tint": {
+   "cooked": {
+    "food": [
+     0.916,
+     0.644,
+     0.285
+    ]
+   },
+   "burnt": {
+    "food": [
+     0.036,
+     0.032,
+     0.054
+    ]
+   }
+  },
+  "note": ""
+ },
+ "chicken_chopped": {
+  "file": "chicken_chopped.glb",
+  "source": [
+   "tools/models/handmade.mjs"
+  ],
+  "own": true,
+  "label": "雞肉碎",
+  "size": [
+   0.137,
+   0.063,
+   0.135
+  ],
+  "rotY": 0,
+  "tris": 2688,
+  "bytes": 25312,
+  "materials": [
+   "food"
+  ],
+  "tint": {
+   "cooked": {
+    "food": [
+     0.738,
+     0.53,
+     0.147
+    ]
+   },
+   "burnt": {
+    "food": [
+     0.038,
+     0.04,
+     0.034
+    ]
+   }
+  },
+  "note": ""
+ },
+ "chicken_mashed": {
+  "file": "chicken_mashed.glb",
+  "source": [
+   "tools/models/handmade.mjs"
+  ],
+  "own": true,
+  "label": "雞肉泥",
+  "size": [
+   0.177,
+   0.035,
+   0.154
+  ],
+  "rotY": 0,
+  "tris": 2000,
+  "bytes": 17076,
+  "materials": [
+   "food"
+  ],
+  "tint": {
+   "cooked": {
+    "food": [
+     0.702,
+     0.472,
+     0.128
+    ]
+   },
+   "burnt": {
+    "food": [
+     0.036,
+     0.036,
+     0.029
+    ]
+   }
+  },
+  "note": ""
+ },
+ "beef_chopped": {
+  "file": "beef_chopped.glb",
+  "source": [
+   "tools/models/handmade.mjs"
+  ],
+  "own": true,
+  "label": "牛肉碎",
+  "size": [
+   0.137,
+   0.072,
+   0.131
+  ],
+  "rotY": 0,
+  "tris": 2800,
+  "bytes": 28964,
+  "materials": [
+   "food",
+   "fat"
+  ],
+  "tint": {
+   "cooked": {
+    "food": [
+     0.716,
+     1.338,
+     0.738
+    ],
+    "fat": [
+     1.119,
+     1.002,
+     0.511
+    ]
+   },
+   "burnt": {
+    "food": [
+     0.086,
+     0.254,
+     0.263
+    ],
+    "fat": [
+     0.061,
+     0.086,
+     0.083
+    ]
+   }
+  },
+  "note": ""
+ },
+ "beef_mashed": {
+  "file": "beef_mashed.glb",
+  "source": [
+   "tools/models/handmade.mjs"
+  ],
+  "own": true,
+  "label": "牛肉泥",
+  "size": [
+   0.175,
+   0.038,
+   0.16
+  ],
+  "rotY": 0,
+  "tris": 2288,
+  "bytes": 20140,
+  "materials": [
+   "food",
+   "fat"
+  ],
+  "tint": {
+   "cooked": {
+    "food": [
+     0.797,
+     1.772,
+     1.012
+    ],
+    "fat": [
+     0.642,
+     0.302,
+     0.15
+    ]
+   },
+   "burnt": {
+    "food": [
+     0.096,
+     0.336,
+     0.361
+    ],
+    "fat": [
+     0.035,
+     0.026,
+     0.024
+    ]
+   }
+  },
+  "note": ""
+ },
+ "patty": {
+  "file": "patty.glb",
+  "source": [
+   "tools/models/handmade.mjs"
+  ],
+  "own": true,
+  "label": "肉排（生）",
+  "size": [
+   0.15,
+   0.03,
+   0.148
+  ],
+  "rotY": 0,
+  "tris": 2016,
+  "bytes": 17304,
+  "materials": [
+   "food"
+  ],
+  "tint": {
+   "cooked": {
+    "food": [
+     0.317,
+     0.404,
+     0.22
+    ]
+   },
+   "burnt": {
+    "food": [
+     0.047,
+     0.105,
+     0.107
+    ]
+   }
+  },
+  "note": ""
+ },
+ "bun_top": {
+  "file": "bun_top.glb",
+  "source": "food_meal/fm_hamburger",
+  "own": false,
+  "label": "漢堡麵包上片",
+  "size": [
+   0.149,
+   0.053,
+   0.149
+  ],
+  "rotY": 0,
+  "tris": 1904,
+  "bytes": 82032,
+  "materials": [
+   "food",
+   "seed"
+  ],
+  "tint": {
+   "cooked": {
+    "food": [
+     0.859,
+     0.597,
+     0.329
+    ]
+   },
+   "burnt": {
+    "food": [
+     0.053,
+     0.056,
+     0.091
+    ]
+   }
+  },
+  "note": ""
+ },
+ "bun_bottom": {
+  "file": "bun_bottom.glb",
+  "source": "food_meal/fm_hamburger",
+  "own": false,
+  "label": "漢堡麵包下片",
+  "size": [
+   0.146,
+   0.024,
+   0.146
+  ],
+  "rotY": 0,
+  "tris": 384,
+  "bytes": 34668,
+  "materials": [
+   "food"
+  ],
+  "tint": {
+   "cooked": {
+    "food": [
+     1.061,
+     0.729,
+     0.401
+    ]
+   },
+   "burnt": {
+    "food": [
+     0.065,
+     0.069,
+     0.111
+    ]
+   }
+  },
+  "note": ""
+ },
+ "bun_whole": {
+  "file": "bun_whole.glb",
+  "source": "food_meal/fm_hamburger",
+  "own": false,
+  "label": "漢堡麵包（上下合起）",
+  "size": [
+   0.149,
+   0.074,
+   0.149
+  ],
+  "rotY": 0,
+  "tris": 2288,
+  "bytes": 89500,
+  "materials": [
+   "food",
+   "seed"
+  ],
+  "tint": {
+   "cooked": {
+    "food": [
+     0.934,
+     0.646,
+     0.356
+    ]
+   },
+   "burnt": {
+    "food": [
+     0.058,
+     0.061,
+     0.099
+    ]
+   }
+  },
+  "note": "拿在手上或放箱子裡用；組漢堡時用 bun_top、bun_bottom。"
+ },
+ "cheese_slice": {
+  "file": "cheese_slice.glb",
+  "source": [
+   "tools/models/handmade.mjs"
+  ],
+  "own": true,
+  "label": "起司片",
+  "size": [
+   0.146,
+   0.016,
+   0.146
+  ],
+  "rotY": 0,
+  "tris": 768,
+  "bytes": 7384,
+  "materials": [
+   "food"
+  ],
+  "tint": {
+   "cooked": {
+    "food": [
+     0.982,
+     0.8,
+     0.593
+    ]
+   },
+   "burnt": {
+    "food": [
+     0.042,
+     0.046,
+     0.316
+    ]
+   }
+  },
+  "note": ""
+ },
+ "knife": {
+  "file": "knife.glb",
+  "source": "kitchen/ki_cleaver",
+  "own": false,
+  "label": "中式菜刀",
+  "size": [
+   0.374,
+   0.031,
+   0.121
+  ],
+  "rotY": 0,
+  "tris": 2948,
+  "bytes": 91920,
+  "materials": [
+   "metal",
+   "wood"
+  ],
+  "nodes": {
+   "grip": [
+    0.1233,
+    0.0155,
+    0
+   ],
+   "edge": [
+    -0.0665,
+    0.0155,
+    0.0575
+   ]
+  },
+  "note": "平放：刀柄朝 +X、刀刃朝 +Z。grip 是握把中心，edge 是刀刃中央。"
+ },
+ "board": {
+  "file": "board.glb",
+  "source": "kitchen/ki_cutting_board",
+  "own": false,
+  "label": "菜板",
+  "size": [
+   0.392,
+   0.028,
+   0.254
+  ],
+  "rotY": 0,
+  "tris": 584,
+  "bytes": 29216,
+  "materials": [
+   "wood"
+  ],
+  "nodes": {
+   "top": [
+    -0.0001,
+    0.0278,
+    -0.0001
+   ]
+  },
+  "note": "top 是板面中央，食物放這裡。"
+ },
+ "board_half": {
+  "file": "board_half.glb",
+  "source": "kitchen/ki_cutting_board",
+  "own": false,
+  "label": "鋸斷的半塊菜板",
+  "size": [
+   0.211,
+   0.028,
+   0.254
+  ],
+  "rotY": 0,
+  "tris": 2226,
+  "bytes": 54300,
+  "materials": [
+   "wood",
+   "cut"
+  ],
+  "note": "鋸口朝 +X。原點在鋸線上（原本菜板的中心），所以放在 board 同位置就對得上；scale.x = -1 就是另一半。"
+ },
+ "pan": {
+  "file": "pan.glb",
+  "source": "kitchen/ki_frying_pan",
+  "own": false,
+  "label": "平底鍋",
+  "size": [
+   0.545,
+   0.089,
+   0.322
+  ],
+  "rotY": 0,
+  "tris": 1740,
+  "bytes": 44528,
+  "materials": [
+   "metal",
+   "plastic"
+  ],
+  "nodes": {
+   "inside": [
+    0,
+    0.0103,
+    0
+   ],
+   "grip": [
+    0.3013,
+    0.0678,
+    0
+   ]
+  },
+  "innerRadius": 0.125,
+  "note": "原點在鍋身中心（不是含把手的中心），直接放爐口。inside 是鍋底中央。"
+ },
+ "pot": {
+  "file": "pot.glb",
+  "source": "kitchen/ki_stock_pot",
+  "own": false,
+  "label": "雙耳湯鍋",
+  "size": [
+   0.36,
+   0.179,
+   0.287
+  ],
+  "rotY": 0,
+  "tris": 2946,
+  "bytes": 93228,
+  "materials": [
+   "gloss",
+   "metal",
+   "paint"
+  ],
+  "nodes": {
+   "inside": [
+    0,
+    0.0127,
+    0
+   ],
+   "rim": [
+    0,
+    0.1707,
+    0
+   ]
+  },
+  "innerRadius": 0.125,
+  "note": "拿掉鍋蓋。inside 是鍋底，rim 是鍋口高度；湯面可放在兩者之間。耳朵在 ±X。"
+ },
+ "extinguisher": {
+  "file": "extinguisher.glb",
+  "source": "wear_tool/wt_extinguisher",
+  "own": false,
+  "label": "滅火器",
+  "size": [
+   0.219,
+   0.542,
+   0.184
+  ],
+  "rotY": 0,
+  "tris": 2945,
+  "bytes": 120980,
+  "materials": [
+   "paint",
+   "rubber",
+   "gold",
+   "metal",
+   "plastic"
+  ],
+  "nodes": {
+   "grip": [
+    0.032,
+    0.5011,
+    0
+   ],
+   "nozzle": [
+    -0.1,
+    0.1111,
+    0
+   ]
+  },
+  "note": "壓把朝 +X，噴管在 -X 側。nozzle 是噴管末端。"
+ },
+ "plate": {
+  "file": "plate.glb",
+  "source": "kitchen/ki_plate",
+  "own": false,
+  "label": "盤子",
+  "size": [
+   0.288,
+   0.027,
+   0.288
+  ],
+  "rotY": 0,
+  "tris": 1748,
+  "bytes": 35368,
+  "materials": [
+   "gloss"
+  ],
+  "nodes": {
+   "top": [
+    -0.0014,
+    0.0116,
+    -0.0001
+   ]
+  },
+  "note": "單一個空盤，白底藍邊。top 是盤面中央；疊放時每個往上 .012。"
+ },
+ "bowl": {
+  "file": "bowl.glb",
+  "source": "kitchen/ki_rice_bowl",
+  "own": false,
+  "label": "碗",
+  "size": [
+   0.205,
+   0.101,
+   0.205
+  ],
+  "rotY": 0,
+  "tris": 2949,
+  "bytes": 74200,
+  "materials": [
+   "gloss"
+  ],
+  "nodes": {
+   "inside": [
+    -0.0002,
+    0.0184,
+    0.0002
+   ],
+   "rim": [
+    -0.0002,
+    0.0934,
+    0.0002
+   ],
+   "fill": [
+    -0.0002,
+    0.0394,
+    0.0002
+   ]
+  },
+  "innerRadius": 0.088,
+  "fillScale": 0.72,
+  "note": "空碗。inside 是碗底，rim 是碗口高度。碗底很窄，放碎或泥時請放在 fill 並縮成 fillScale 倍，才不會穿出碗外。"
+ },
+ "hammer": {
+  "file": "hammer.glb",
+  "source": "wear_tool/wt_hammer",
+  "own": false,
+  "label": "鐵鎚",
+  "size": [
+   0.394,
+   0.052,
+   0.197
+  ],
+  "rotY": 0,
+  "tris": 1940,
+  "bytes": 88128,
+  "materials": [
+   "wood",
+   "rubber",
+   "metal"
+  ],
+  "nodes": {
+   "grip": [
+    0.1366,
+    0.0262,
+    0.0118
+   ],
+   "head": [
+    -0.1706,
+    0.0262,
+    0.0958
+   ]
+  },
+  "note": "平放：握柄朝 +X，敲擊面朝 +Z。head 是敲擊面中心。"
+ },
+ "drill": {
+  "file": "drill.glb",
+  "source": "wear_tool/wt_drill",
+  "own": false,
+  "label": "電鑽",
+  "size": [
+   0.354,
+   0.271,
+   0.086
+  ],
+  "rotY": 0,
+  "tris": 2946,
+  "bytes": 103984,
+  "materials": [
+   "plastic",
+   "rubber",
+   "metal"
+  ],
+  "nodes": {
+   "grip": [
+    -0.0933,
+    0.1377,
+    0.0001
+   ],
+   "tip": [
+    0.1754,
+    0.2315,
+    0.0001
+   ]
+  },
+  "note": "直立，鑽頭朝 +X。tip 是鑽頭尖端。"
+ },
+ "rammer": {
+  "file": "rammer.glb",
+  "source": "construction/construction_rammer",
+  "own": false,
+  "label": "砸地機（跳動夯實機）",
+  "size": [
+   0.659,
+   0.875,
+   0.374
+  ],
+  "rotY": 0,
+  "tris": 2891,
+  "bytes": 134392,
+  "materials": [
+   "metal",
+   "paint",
+   "rubber"
+  ],
+  "nodes": {
+   "grip_L": [
+    0.2993,
+    0.8119,
+    0.0833
+   ],
+   "grip_R": [
+    0.2993,
+    0.8119,
+    -0.0867
+   ],
+   "foot": [
+    -0.1682,
+    0.0044,
+    -0.0017
+   ]
+  },
+  "note": "拉桿朝 +X（人站的那側），雙手握 grip_L、grip_R；foot 是底板中心。"
+ },
+ "cement_scoop": {
+  "file": "cement_scoop.glb",
+  "source": [
+   "tools/models/handmade.mjs"
+  ],
+  "own": true,
+  "label": "一份水泥",
+  "size": [
+   0.164,
+   0.051,
+   0.169
+  ],
+  "rotY": 0,
+  "tris": 2096,
+  "bytes": 17848,
+  "materials": [
+   "food"
+  ],
+  "note": "放進盤、碗、鍋裡的樣子，大小和各種泥相同。"
+ },
+ "fence": {
+  "file": "fence.glb",
+  "source": "street/st_barricade",
+  "own": false,
+  "label": "施工圍欄",
+  "size": [
+   0.999,
+   0.882,
+   0.42
+  ],
+  "rotY": 0,
+  "tris": 2948,
+  "bytes": 67692,
+  "materials": [
+   "paint",
+   "glow"
+  ],
+  "nodes": {
+   "grip_L": [
+    -0.295,
+    0.6267,
+    0.1086
+   ],
+   "grip_R": [
+    0.2954,
+    0.6267,
+    0.1086
+   ]
+  },
+  "note": "一段 1 公尺寬，可並排。警示燈是材質 glow。"
+ },
+ "brick": {
+  "file": "brick.glb",
+  "source": "street/st_brick_pile",
+  "own": false,
+  "label": "磚頭",
+  "size": [
+   0.218,
+   0.069,
+   0.109
+  ],
+  "rotY": 0,
+  "tris": 108,
+  "bytes": 25276,
+  "materials": [
+   "brick"
+  ],
+  "note": "一塊，長邊沿 X。"
+ },
+ "chainsaw": {
+  "file": "chainsaw.glb",
+  "source": "machine/machine_chainsaw",
+  "own": false,
+  "label": "電鋸",
+  "size": [
+   0.774,
+   0.288,
+   0.218
+  ],
+  "rotY": 0,
+  "tris": 2918,
+  "bytes": 109900,
+  "materials": [
+   "metal",
+   "plastic",
+   "rubber"
+  ],
+  "nodes": {
+   "grip": [
+    -0.3229,
+    0.1628,
+    0.0068
+   ],
+   "grip_front": [
+    -0.0759,
+    0.2768,
+    0.0002
+   ],
+   "tip": [
+    0.3706,
+    0.0725,
+    -0.0122
+   ]
+  },
+  "note": "鋸條朝 +X。grip 是後把手、grip_front 是前把手、tip 是鋸條尖端。"
+ },
+ "torch": {
+  "file": "torch.glb",
+  "source": "tool_hand/tool_hand_blow_torch",
+  "own": false,
+  "label": "噴火槍",
+  "size": [
+   0.162,
+   0.35,
+   0.09
+  ],
+  "rotY": 0,
+  "tris": 2420,
+  "bytes": 77340,
+  "materials": [
+   "paint",
+   "metal",
+   "gold"
+  ],
+  "nodes": {
+   "grip": [
+    -0.0358,
+    0.1133,
+    0.0004
+   ],
+   "nozzle": [
+    0.0805,
+    0.3408,
+    0.0004
+   ]
+  },
+  "note": "直立，噴嘴朝 +X 並往上斜約 33 度。火焰沒有附（由程式畫），從 nozzle 噴出。"
+ },
+ "paint": {
+  "file": "paint.glb",
+  "source": "wear_tool/wt_paint_brush",
+  "own": false,
+  "label": "油漆桶",
+  "size": [
+   0.247,
+   0.207,
+   0.247
+  ],
+  "rotY": 0,
+  "tris": 2768,
+  "bytes": 98100,
+  "materials": [
+   "metal",
+   "paint_color",
+   "paint"
+  ],
+  "nodes": {
+   "surface": [
+    0,
+    0.188,
+    0
+   ]
+  },
+  "note": "漆面和流下來的漆是材質 paint_color（白底），複製材質後設 color 就換色，預設藍色。"
+ },
+ "cement_bag": {
+  "file": "cement_bag.glb",
+  "source": "street/st_cement_bags",
+  "own": false,
+  "label": "水泥袋",
+  "size": [
+   0.548,
+   0.284,
+   0.838
+  ],
+  "rotY": 0,
+  "tris": 2408,
+  "bytes": 97280,
+  "materials": [
+   "paper",
+   "concrete"
+  ],
+  "nodes": {
+   "take": [
+    -0.0017,
+    0.0888,
+    0.2302
+   ]
+  },
+  "note": "兩包疊著，前面一堆散開的水泥粉。take 是拿水泥的位置。"
+ },
+ "site_floor": {
+  "file": "site_floor.glb",
+  "source": [
+   "tools/models/handmade.mjs"
+  ],
+  "own": true,
+  "label": "施工區地面",
+  "size": [
+   2,
+   0.1,
+   2
+  ],
+  "rotY": 0,
+  "tris": 7116,
+  "bytes": 68992,
+  "materials": [
+   "dirt",
+   "tile"
+  ],
+  "top": 0.09,
+  "note": "2×2 公尺，和地板模組同大小、同高（.09）；中間露出泥土，周圍是裂開的磁磚。"
+ },
+ "cone": {
+  "file": "cone.glb",
+  "source": "street/st_traffic_cone",
+  "own": false,
+  "label": "三角錐",
+  "size": [
+   0.338,
+   0.553,
+   0.337
+  ],
+  "rotY": 0,
+  "tris": 916,
+  "bytes": 54056,
+  "materials": [
+   "rubber",
+   "paint"
+  ],
+  "note": ""
+ },
+ "brick_pile": {
+  "file": "brick_pile.glb",
+  "source": "street/st_brick_pile",
+  "own": false,
+  "label": "磚塊堆",
+  "size": [
+   0.868,
+   0.212,
+   0.876
+  ],
+  "rotY": 0,
+  "tris": 3780,
+  "bytes": 124388,
+  "materials": [
+   "brick"
+  ],
+  "note": ""
+ },
+ "wheelbarrow": {
+  "file": "wheelbarrow.glb",
+  "source": "street/st_wheelbarrow",
+  "own": false,
+  "label": "手推車（裝沙土）",
+  "size": [
+   1.514,
+   1.183,
+   0.511
+  ],
+  "rotY": 0,
+  "tris": 2600,
+  "bytes": 167280,
+  "materials": [
+   "paint",
+   "wood",
+   "rubber",
+   "metal",
+   "dirt"
+  ],
+  "note": "裝飾用，車頭朝 +X。"
+ },
+ "site_sign": {
+  "file": "site_sign.glb",
+  "source": "sign_flag/sign_flag_bow",
+  "own": false,
+  "label": "施工中告示牌",
+  "size": [
+   0.991,
+   1.173,
+   0.675
+  ],
+  "rotY": 0,
+  "tris": 5693,
+  "bytes": 132452,
+  "materials": [
+   "plastic"
+  ],
+  "note": ""
+ },
+ "tool_rack": {
+  "file": "tool_rack.glb",
+  "source": [
+   "tools/models/handmade.mjs",
+   "street/st_crate（只用貼圖）"
+  ],
+  "own": true,
+  "label": "工具角",
+  "size": [
+   2.42,
+   1.757,
+   0.698
+  ],
+  "rotY": 0,
+  "tris": 4436,
+  "bytes": 78876,
+  "materials": [
+   "wood",
+   "board",
+   "metal"
+  ],
+  "nodes": {
+   "slot_chainsaw": [
+    -0.7158,
+    0.8474,
+    0.1311
+   ],
+   "slot_drill": [
+    0.2742,
+    0.8474,
+    0.1311
+   ],
+   "slot_torch": [
+    0.0242,
+    0.8474,
+    -0.1089
+   ],
+   "slot_paint": [
+    -0.1858,
+    0.8474,
+    0.1111
+   ],
+   "slot_hammer": [
+    -0.9458,
+    0.8474,
+    -0.1489
+   ],
+   "slot_brick": [
+    -0.4458,
+    0.8474,
+    -0.1689
+   ],
+   "slot_cement_bag": [
+    -0.6158,
+    0.1474,
+    0.0111
+   ],
+   "slot_rammer": [
+    0.8442,
+    0.1024,
+    0.0111
+   ]
+  },
+  "note": "寬 2.4 公尺，靠牆放，正面 +Z。slot_<kind> 是每樣工具的底部位置（原點直接放上去）；水泥袋在下層。"
+ },
+ "counter_frame": {
+  "file": "counter_frame.glb",
+  "source": [
+   "tools/models/handmade.mjs",
+   "street/st_crate（只用貼圖）"
+  ],
+  "own": true,
+  "label": "檯面骨架（施工中 1）",
+  "size": [
+   0.999,
+   0.93,
+   0.663
+  ],
+  "rotY": 0,
+  "tris": 2376,
+  "bytes": 59436,
+  "materials": [
+   "wood",
+   "metal"
+  ],
+  "top": 0.92,
+  "note": "只有木骨架和半片底板，占地和 counter 相同。"
+ },
+ "counter_half": {
+  "file": "counter_half.glb",
+  "source": "mod_kitchen/mod_kitchen_ct_doors",
+  "own": false,
+  "label": "檯面半成品（施工中 2）",
+  "size": [
+   1,
+   0.95,
+   0.64
+  ],
+  "rotY": 0,
+  "tris": 312,
+  "bytes": 15904,
+  "materials": [
+   "gloss"
+  ],
+  "top": 0.9,
+  "note": "櫃體有了，還沒裝門、沒上色。"
+ },
+ "stove_frame": {
+  "file": "stove_frame.glb",
+  "source": [
+   "tools/models/handmade.mjs",
+   "street/st_crate（只用貼圖）"
+  ],
+  "own": true,
+  "label": "爐台骨架（施工中 1）",
+  "size": [
+   0.985,
+   0.907,
+   0.617
+  ],
+  "rotY": 0,
+  "tris": 3516,
+  "bytes": 47940,
+  "materials": [
+   "metal_frame",
+   "pipe",
+   "burner",
+   "wood"
+  ],
+  "top": 0.9,
+  "note": "鐵架、銅管和兩個爐頭，占地和 stove 相同。"
+ },
+ "stove_half": {
+  "file": "stove_half.glb",
+  "source": "mod_kitchen/mod_kitchen_ct_stove",
+  "own": false,
+  "label": "爐台半成品（施工中 2）",
+  "size": [
+   1,
+   0.95,
+   0.672
+  ],
+  "rotY": 0,
+  "tris": 3124,
+  "bytes": 70624,
+  "materials": [
+   "gloss"
+  ],
+  "top": 0.9,
+  "note": "爐體有了，還沒裝烤箱門和爐架、沒上色。"
+ },
+ "dust_cover": {
+  "file": "dust_cover.glb",
+  "source": [
+   "tools/models/handmade.mjs",
+   "kitchen/ki_apron（只用貼圖）"
+  ],
+  "own": true,
+  "label": "防塵布（蓋在檯面上）",
+  "size": [
+   2,
+   1.245,
+   0.986
+  ],
+  "rotY": 0,
+  "tris": 2520,
+  "bytes": 44672,
+  "materials": [
+   "cloth"
+  ],
+  "note": "寬 2、高約 1.2 公尺，直接放在地上，像蓋著檯面；左右可接續，內部是空的。"
+ },
+ "dust_curtain": {
+  "file": "dust_curtain.glb",
+  "source": [
+   "tools/models/handmade.mjs",
+   "kitchen/ki_apron（只用貼圖）",
+   "street/st_crate（只用貼圖）"
+  ],
+  "own": true,
+  "label": "防塵布幕（直掛）",
+  "size": [
+   2.006,
+   2.288,
+   0.133
+  ],
+  "rotY": 0,
+  "tris": 3336,
+  "bytes": 78176,
+  "materials": [
+   "cloth",
+   "wood",
+   "metal"
+  ],
+  "note": "寬 2、高 2.3 公尺，左右可接續，用來圍住還沒開工的區。完工動畫可把 scale.y 縮到 0 當作拉下。"
+ },
+ "counter": {
+  "file": "counter.glb",
+  "source": "mod_kitchen/mod_kitchen_ct_doors",
+  "own": false,
+  "label": "流理台",
+  "size": [
+   1,
+   0.95,
+   0.646
+  ],
+  "rotY": 0,
+  "tris": 1392,
+  "bytes": 43972,
+  "materials": [
+   "gloss"
+  ],
+  "top": 0.9,
+  "note": "寬 1 公尺，檯面高 .9。背面有矮擋板，靠牆放。"
+ },
+ "counter_corner": {
+  "file": "counter_corner.glb",
+  "source": "mod_kitchen/mod_kitchen_ct_corner",
+  "own": false,
+  "label": "流理台轉角",
+  "size": [
+   0.9,
+   0.95,
+   0.9
+  ],
+  "rotY": 0,
+  "tris": 1520,
+  "bytes": 45828,
+  "materials": [
+   "gloss"
+  ],
+  "top": 0.9,
+  "note": "靠牆的兩面是 -X、-Z。"
+ },
+ "counter_drawers": {
+  "file": "counter_drawers.glb",
+  "source": "mod_kitchen/mod_kitchen_ct_drawers",
+  "own": false,
+  "label": "流理台（抽屜）",
+  "size": [
+   1,
+   0.95,
+   0.646
+  ],
+  "rotY": 0,
+  "tris": 2176,
+  "bytes": 62640,
+  "materials": [
+   "gloss"
+  ],
+  "top": 0.9,
+  "note": ""
+ },
+ "island_mid": {
+  "file": "island_mid.glb",
+  "source": "mod_kitchen/mod_kitchen_is_mid",
+  "own": false,
+  "label": "中島中段",
+  "size": [
+   1,
+   0.9,
+   0.976
+  ],
+  "rotY": 0,
+  "tris": 2334,
+  "bytes": 88100,
+  "materials": [
+   "gloss",
+   "wood"
+  ],
+  "top": 0.9,
+  "note": "寬 1 公尺，左右可接續；抽屜在 +Z。"
+ },
+ "island_end": {
+  "file": "island_end.glb",
+  "source": "mod_kitchen/mod_kitchen_is_end",
+  "own": false,
+  "label": "中島端段",
+  "size": [
+   1.063,
+   0.9,
+   0.976
+  ],
+  "rotY": 0,
+  "tris": 4084,
+  "bytes": 135080,
+  "materials": [
+   "gloss",
+   "wood",
+   "cloth"
+  ],
+  "top": 0.9,
+  "note": "收尾的側面朝 +X；另一端轉 180 度。"
+ },
+ "stove": {
+  "file": "stove.glb",
+  "source": "mod_kitchen/mod_kitchen_ct_stove",
+  "own": false,
+  "label": "四口爐台",
+  "size": [
+   1,
+   0.985,
+   0.672
+  ],
+  "rotY": 0,
+  "tris": 6832,
+  "bytes": 167624,
+  "materials": [
+   "gloss",
+   "glass"
+  ],
+  "nodes": {
+   "burner_1": [
+    -0.2,
+    0.94,
+    -0.146
+   ],
+   "burner_2": [
+    0.2,
+    0.94,
+    -0.146
+   ],
+   "burner_3": [
+    -0.2,
+    0.94,
+    0.124
+   ],
+   "burner_4": [
+    0.2,
+    0.94,
+    0.124
+   ]
+  },
+  "top": 0.94,
+  "note": "爐火、壺和烤箱裡的菜都拿掉了，由程式畫。burner_1、2 是後排，3、4 是前排；前後距離只有 .27，鍋子直徑約 .3，前後同時放會稍微重疊，建議並排放兩座、每座用左右兩口。"
+ },
+ "hood": {
+  "file": "hood.glb",
+  "source": "mod_kitchen/mod_kitchen_up_hood",
+  "own": false,
+  "label": "排煙罩",
+  "size": [
+   1,
+   0.8,
+   0.52
+  ],
+  "rotY": 0,
+  "tris": 2158,
+  "bytes": 63684,
+  "materials": [
+   "gloss",
+   "ink"
+  ],
+  "mount": 1.7,
+  "note": "貼牆，原點在底部；底部掛在離地約 1.7 公尺。"
+ },
+ "sink": {
+  "file": "sink.glb",
+  "source": "mod_kitchen/mod_kitchen_ct_sink",
+  "own": false,
+  "label": "水槽",
+  "size": [
+   1,
+   1.243,
+   0.671
+  ],
+  "rotY": 0,
+  "tris": 3103,
+  "bytes": 81584,
+  "materials": [
+   "gloss"
+  ],
+  "nodes": {
+   "water_out": [
+    0,
+    1.13,
+    -0.0705
+   ],
+   "basin": [
+    0,
+    0.675,
+    -0.0055
+   ]
+  },
+  "top": 0.9,
+  "note": "水從 water_out 流到 basin（槽底）。"
+ },
+ "fridge": {
+  "file": "fridge.glb",
+  "source": "mod_kitchen/mod_kitchen_ct_fridge",
+  "own": false,
+  "label": "對開冰箱",
+  "size": [
+   1,
+   2.4,
+   0.688
+  ],
+  "rotY": 0,
+  "tris": 2528,
+  "bytes": 72152,
+  "materials": [
+   "gloss",
+   "plastic"
+  ],
+  "note": "關著的樣子，高 2.4 公尺。"
+ },
+ "fridge_open": {
+  "file": "fridge_open.glb",
+  "source": "mod_kitchen/mod_kitchen_ct_fridge",
+  "own": false,
+  "label": "冰箱（沒有門，看得到層架）",
+  "size": [
+   1,
+   2.4,
+   0.651
+  ],
+  "rotY": 0,
+  "tris": 1900,
+  "bytes": 61624,
+  "materials": [
+   "gloss",
+   "plastic",
+   "glass"
+  ],
+  "note": "和 fridge 同一台，把上面兩扇門和裡面的東西拿掉。"
+ },
+ "crate": {
+  "file": "crate.glb",
+  "source": "storage/storage_fruit_crate",
+  "own": false,
+  "label": "空木條箱",
+  "size": [
+   0.525,
+   0.241,
+   0.356
+  ],
+  "rotY": 0,
+  "tris": 1836,
+  "bytes": 55308,
+  "materials": [
+   "wood"
+  ],
+  "nodes": {
+   "inner_bottom": [
+    -0.0002,
+    0.0277,
+    0
+   ],
+   "inner_top": [
+    -0.0002,
+    0.2307,
+    0
+   ]
+  },
+  "inner": [
+   0.48,
+   0.31
+  ],
+  "note": ""
+ },
+ "crate_lettuce": {
+  "file": "crate_lettuce.glb",
+  "source": [
+   "storage/storage_fruit_crate",
+   "food_sweet/fs_cabbage"
+  ],
+  "own": false,
+  "label": "木箱（蔬菜）",
+  "size": [
+   0.525,
+   0.272,
+   0.356
+  ],
+  "rotY": 0,
+  "tris": 6330,
+  "bytes": 200108,
+  "materials": [
+   "wood",
+   "food",
+   "stem"
+  ],
+  "nodes": {
+   "inner_bottom": [
+    -0.0002,
+    0.0277,
+    0
+   ],
+   "inner_top": [
+    -0.0002,
+    0.2307,
+    0
+   ]
+  },
+  "note": ""
+ },
+ "crate_tomato": {
+  "file": "crate_tomato.glb",
+  "source": [
+   "storage/storage_fruit_crate",
+   "food_sweet/fs_tomato"
+  ],
+  "own": false,
+  "label": "木箱（番茄）",
+  "size": [
+   0.525,
+   0.251,
+   0.356
+  ],
+  "rotY": 0,
+  "tris": 7767,
+  "bytes": 206160,
+  "materials": [
+   "wood",
+   "food",
+   "leaf"
+  ],
+  "nodes": {
+   "inner_bottom": [
+    -0.0002,
+    0.0277,
+    0
+   ],
+   "inner_top": [
+    -0.0002,
+    0.2307,
+    0
+   ]
+  },
+  "note": ""
+ },
+ "crate_potato": {
+  "file": "crate_potato.glb",
+  "source": [
+   "storage/storage_fruit_crate",
+   "fruit/fruit_potato_sack"
+  ],
+  "own": false,
+  "label": "木箱（馬鈴薯）",
+  "size": [
+   0.525,
+   0.255,
+   0.356
+  ],
+  "rotY": 0,
+  "tris": 5976,
+  "bytes": 176116,
+  "materials": [
+   "wood",
+   "food"
+  ],
+  "nodes": {
+   "inner_bottom": [
+    -0.0002,
+    0.0277,
+    0
+   ],
+   "inner_top": [
+    -0.0002,
+    0.2307,
+    0
+   ]
+  },
+  "note": ""
+ },
+ "crate_bun": {
+  "file": "crate_bun.glb",
+  "source": [
+   "storage/storage_fruit_crate",
+   "food_meal/fm_hamburger"
+  ],
+  "own": false,
+  "label": "木箱（麵包）",
+  "size": [
+   0.525,
+   0.248,
+   0.356
+  ],
+  "rotY": 0,
+  "tris": 7420,
+  "bytes": 293872,
+  "materials": [
+   "wood",
+   "food",
+   "seed"
+  ],
+  "nodes": {
+   "inner_bottom": [
+    -0.0002,
+    0.0277,
+    0
+   ],
+   "inner_top": [
+    -0.0002,
+    0.2307,
+    0
+   ]
+  },
+  "note": ""
+ },
+ "rack_plate": {
+  "file": "rack_plate.glb",
+  "source": "kitchen/ki_dish_rack",
+  "own": false,
+  "label": "盤碗架",
+  "size": [
+   0.669,
+   0.202,
+   0.465
+  ],
+  "rotY": 0,
+  "tris": 2076,
+  "bytes": 85680,
+  "materials": [
+   "plastic",
+   "metal"
+  ],
+  "nodes": {
+   "plate_1": [
+    -0.231,
+    0.0595,
+    -0.0002
+   ],
+   "plate_2": [
+    -0.1657,
+    0.0595,
+    -0.0002
+   ],
+   "plate_3": [
+    -0.1005,
+    0.0595,
+    -0.0002
+   ],
+   "plate_4": [
+    -0.0352,
+    0.0595,
+    -0.0002
+   ],
+   "plate_5": [
+    0.03,
+    0.0595,
+    -0.0002
+   ],
+   "plate_6": [
+    0.0953,
+    0.0595,
+    -0.0002
+   ]
+  },
+  "note": "空的瀝水架。plate_1～6 是盤子立著放的底部位置（盤子繞 Z 轉 90 度）；碗疊放在架子右半邊或旁邊。"
+ },
+ "trash": {
+  "file": "trash.glb",
+  "source": "kitchen/ki_trash_can",
+  "own": false,
+  "label": "腳踏垃圾桶",
+  "size": [
+   0.331,
+   0.748,
+   0.389
+  ],
+  "rotY": 0,
+  "tris": 5540,
+  "bytes": 146828,
+  "materials": [
+   "paint",
+   "plastic",
+   "cloth",
+   "metal"
+  ],
+  "nodes": {
+   "inside": [
+    0.0002,
+    0.3813,
+    -0.0201
+   ]
+  },
+  "note": "蓋子開著，裡面是空的。"
+ },
+ "bar": {
+  "file": "bar.glb",
+  "source": "mod_kitchen/mod_kitchen_ba_bar",
+  "own": false,
+  "label": "用餐櫃檯",
+  "size": [
+   2,
+   1.08,
+   0.95
+  ],
+  "rotY": 0,
+  "tris": 2162,
+  "bytes": 77936,
+  "materials": [
+   "paint",
+   "wood",
+   "gloss"
+  ],
+  "top": 1.08,
+  "shelf": 0.9,
+  "note": "寬 2 公尺，客人在 +Z（有銅腳踏桿），廚房在 -Z（後面有 .9 高的不鏽鋼工作台）。"
+ },
+ "bar_corner": {
+  "file": "bar_corner.glb",
+  "source": "mod_kitchen/mod_kitchen_ba_corner",
+  "own": false,
+  "label": "用餐櫃檯轉角",
+  "size": [
+   1.35,
+   1.08,
+   1.35
+  ],
+  "rotY": 0,
+  "tris": 2360,
+  "bytes": 83704,
+  "materials": [
+   "paint",
+   "wood",
+   "gloss"
+  ],
+  "top": 1.08,
+  "note": ""
+ },
+ "stool": {
+  "file": "stool.glb",
+  "source": "mod_kitchen/mod_kitchen_di_stools",
+  "own": false,
+  "label": "吧檯椅",
+  "size": [
+   0.356,
+   0.778,
+   0.356
+  ],
+  "rotY": 0,
+  "tris": 1610,
+  "bytes": 43776,
+  "materials": [
+   "gloss"
+  ],
+  "nodes": {
+   "seat": [
+    0,
+    0.778,
+    0
+   ]
+  },
+  "note": "seat 是坐面中央，高 .78。"
+ },
+ "floor_tile": {
+  "file": "floor_tile.glb",
+  "source": "mod_kitchen/mod_kitchen_fl_check",
+  "own": false,
+  "label": "廚房地板（黑白格磚）",
+  "size": [
+   2,
+   0.1,
+   2
+  ],
+  "rotY": 0,
+  "tris": 960,
+  "bytes": 34192,
+  "materials": [
+   "gloss"
+  ],
+  "top": 0.09,
+  "note": "2×2 公尺，可拼接。"
+ },
+ "floor_quarry": {
+  "file": "floor_quarry.glb",
+  "source": "mod_kitchen/mod_kitchen_fl_quarry",
+  "own": false,
+  "label": "廚房地板（紅缸磚）",
+  "size": [
+   2,
+   0.101,
+   2
+  ],
+  "rotY": 0,
+  "tris": 2920,
+  "bytes": 88464,
+  "materials": [
+   "brick",
+   "gloss"
+  ],
+  "top": 0.09,
+  "note": "2×2 公尺，可拼接。"
+ },
+ "floor_wood": {
+  "file": "floor_wood.glb",
+  "source": "mod_kitchen/mod_kitchen_fl_wood",
+  "own": false,
+  "label": "用餐區木地板",
+  "size": [
+   2,
+   0.1,
+   2
+  ],
+  "rotY": 0,
+  "tris": 556,
+  "bytes": 34964,
+  "materials": [
+   "wood"
+  ],
+  "top": 0.09,
+  "note": "2×2 公尺，可拼接。"
+ },
+ "wall_tile": {
+  "file": "wall_tile.glb",
+  "source": "mod_kitchen/mod_kitchen_wt_wall",
+  "own": false,
+  "label": "廚房磁磚牆",
+  "size": [
+   2,
+   3,
+   0.22
+  ],
+  "rotY": 0,
+  "tris": 3316,
+  "bytes": 137488,
+  "materials": [
+   "paint",
+   "gloss",
+   "brick"
+  ],
+  "note": "寬 2、高 3 公尺，正面 +Z。"
+ },
+ "wall_tile_window": {
+  "file": "wall_tile_window.glb",
+  "source": "mod_kitchen/mod_kitchen_wt_window",
+  "own": false,
+  "label": "廚房窗牆",
+  "size": [
+   2,
+   3,
+   0.318
+  ],
+  "rotY": 0,
+  "tris": 7664,
+  "bytes": 268952,
+  "materials": [
+   "paint",
+   "gloss",
+   "brick",
+   "glass",
+   "metal"
+  ],
+  "note": ""
+ },
+ "wall_tile_corner": {
+  "file": "wall_tile_corner.glb",
+  "source": "mod_kitchen/mod_kitchen_wt_corner",
+  "own": false,
+  "label": "廚房磁磚牆轉角",
+  "size": [
+   2.112,
+   3,
+   2.112
+  ],
+  "rotY": 0,
+  "tris": 7162,
+  "bytes": 241924,
+  "materials": [
+   "paint",
+   "gloss",
+   "brick"
+  ],
+  "note": ""
+ },
+ "wall_tile_door": {
+  "file": "wall_tile_door.glb",
+  "source": "mod_kitchen/mod_kitchen_wt_door",
+  "own": false,
+  "label": "廚房彈簧門牆",
+  "size": [
+   2,
+   3,
+   0.257
+  ],
+  "rotY": 0,
+  "tris": 7761,
+  "bytes": 251584,
+  "materials": [
+   "paint",
+   "gloss",
+   "brick",
+   "wood",
+   "glass"
+  ],
+  "note": ""
+ },
+ "wall_tile_peg": {
+  "file": "wall_tile_peg.glb",
+  "source": "mod_kitchen/mod_kitchen_wt_peg",
+  "own": false,
+  "label": "掛鍋具的磁磚牆",
+  "size": [
+   2,
+   3,
+   0.387
+  ],
+  "rotY": 0,
+  "tris": 7846,
+  "bytes": 300676,
+  "materials": [
+   "paint",
+   "gloss",
+   "brick",
+   "wood",
+   "metal"
+  ],
+  "note": ""
+ },
+ "wall_brick": {
+  "file": "wall_brick.glb",
+  "source": "mod_kitchen/mod_kitchen_wb_wall",
+  "own": false,
+  "label": "用餐區紅磚牆",
+  "size": [
+   2,
+   3,
+   0.232
+  ],
+  "rotY": 0,
+  "tris": 3178,
+  "bytes": 137776,
+  "materials": [
+   "paint",
+   "brick",
+   "wood"
+  ],
+  "note": ""
+ },
+ "wall_brick_window": {
+  "file": "wall_brick_window.glb",
+  "source": "mod_kitchen/mod_kitchen_wb_window",
+  "own": false,
+  "label": "用餐區窗牆",
+  "size": [
+   2,
+   3,
+   0.33
+  ],
+  "rotY": 0,
+  "tris": 6868,
+  "bytes": 210232,
+  "materials": [
+   "paint",
+   "brick",
+   "wood",
+   "glass",
+   "metal"
+  ],
+  "note": ""
+ },
+ "wall_brick_menu": {
+  "file": "wall_brick_menu.glb",
+  "source": "mod_kitchen/mod_kitchen_wb_menu",
+  "own": false,
+  "label": "黑板菜單牆",
+  "size": [
+   2,
+   3,
+   0.452
+  ],
+  "rotY": 0,
+  "tris": 7826,
+  "bytes": 258544,
+  "materials": [
+   "paint",
+   "brick",
+   "wood",
+   "gloss",
+   "ink"
+  ],
+  "note": ""
+ },
+ "wall_brick_door": {
+  "file": "wall_brick_door.glb",
+  "source": "mod_kitchen/mod_kitchen_wb_door",
+  "own": false,
+  "label": "餐廳入口門牆",
+  "size": [
+   2,
+   3,
+   0.836
+  ],
+  "rotY": 0,
+  "tris": 6612,
+  "bytes": 213804,
+  "materials": [
+   "paint",
+   "brick",
+   "wood",
+   "metal",
+   "glass"
+  ],
+  "note": ""
+ },
+ "lamp": {
+  "file": "lamp.glb",
+  "source": "mod_kitchen/mod_kitchen_ce_lamp",
+  "own": false,
+  "label": "琺瑯吊燈",
+  "size": [
+   0.324,
+   0.861,
+   0.321
+  ],
+  "rotY": 0,
+  "tris": 1026,
+  "bytes": 28696,
+  "materials": [
+   "gloss",
+   "ink"
+  ],
+  "note": "原點在最頂端（接天花板的地方），往下掛。"
+ },
+ "deco_shelf": {
+  "file": "deco_shelf.glb",
+  "source": "mod_kitchen/mod_kitchen_up_shelf",
+  "own": false,
+  "label": "牆上層板（植物與調味罐）",
+  "size": [
+   1,
+   0.875,
+   0.327
+  ],
+  "rotY": 0,
+  "tris": 7665,
+  "bytes": 222544,
+  "materials": [
+   "wood",
+   "gloss"
+  ],
+  "note": "貼牆，背面在 -Z；原點在底部。"
+ },
+ "deco_cupboard": {
+  "file": "deco_cupboard.glb",
+  "source": "mod_kitchen/mod_kitchen_up_doors",
+  "own": false,
+  "label": "玻璃門吊櫃",
+  "size": [
+   1,
+   0.9,
+   0.416
+  ],
+  "rotY": 0,
+  "tris": 6294,
+  "bytes": 143228,
+  "materials": [
+   "gloss",
+   "glass"
+  ],
+  "note": "貼牆，原點在底部，建議底部離地 1.5 公尺。"
+ },
+ "deco_end": {
+  "file": "deco_end.glb",
+  "source": "mod_kitchen/mod_kitchen_ct_end",
+  "own": false,
+  "label": "圓弧收尾層架（盆栽）",
+  "size": [
+   0.42,
+   1.25,
+   0.64
+  ],
+  "rotY": 0,
+  "tris": 5044,
+  "bytes": 152696,
+  "materials": [
+   "gloss",
+   "wood"
+  ],
+  "note": "接在流理台右端（+X 側是圓弧）。"
+ },
+ "cust_01": {
+  "file": "cust_01.glb",
+  "source": "people_modern/people_modern_denim_vitiligo",
+  "label": "丹寧裙捲髮女士",
+  "size": [
+   0.573,
+   1.625,
+   0.472
+  ],
+  "rotY": 0,
+  "tris": 6900,
+  "bones": {
+   "hips": "hips",
+   "spine": "spine",
+   "chest": "chest",
+   "neck": "neck",
+   "head": "head",
+   "shoulderL": "shoulder.L",
+   "shoulderR": "shoulder.R",
+   "upperArmL": "upperArm.L",
+   "upperArmR": "upperArm.R",
+   "lowerArmL": "lowerArm.L",
+   "lowerArmR": "lowerArm.R",
+   "handL": "hand.L",
+   "handR": "hand.R",
+   "upperLegL": "upperLeg.L",
+   "upperLegR": "upperLeg.R",
+   "lowerLegL": "lowerLeg.L",
+   "lowerLegR": "lowerLeg.R",
+   "footL": "foot.L",
+   "footR": "foot.R"
+  },
+  "note": "貼圖臉版：用素材庫 2026-12-26 的 kit 與分類檔加 _FT26 重建（tools/models/people_face.py），再減面、擺成自然站姿。",
+  "lod": "cust_01_lod.glb",
+  "lodTris": 1774,
+  "own": false,
+  "from": "Ice cream game/assets/models",
+  "bytes": 280732,
+  "lodBytes": 37468
+ },
+ "cust_02": {
+  "file": "cust_02.glb",
+  "source": "people_modern/people_modern_trash_uncle",
+  "label": "白汗衫大叔",
+  "size": [
+   0.674,
+   1.476,
+   0.414
+  ],
+  "rotY": 0,
+  "tris": 6899,
+  "bones": {
+   "hips": "hips",
+   "spine": "spine",
+   "chest": "chest",
+   "neck": "neck",
+   "head": "head",
+   "shoulderL": "shoulder.L",
+   "shoulderR": "shoulder.R",
+   "upperArmL": "upperArm.L",
+   "upperArmR": "upperArm.R",
+   "lowerArmL": "lowerArm.L",
+   "lowerArmR": "lowerArm.R",
+   "handL": "hand.L",
+   "handR": "hand.R",
+   "upperLegL": "upperLeg.L",
+   "upperLegR": "upperLeg.R",
+   "lowerLegL": "lowerLeg.L",
+   "lowerLegR": "lowerLeg.R",
+   "footL": "foot.L",
+   "footR": "foot.R"
+  },
+  "note": "貼圖臉版：用素材庫 2026-12-26 的 kit 與分類檔加 _FT26 重建（tools/models/people_face.py），再減面、擺成自然站姿。",
+  "lod": "cust_02_lod.glb",
+  "lodTris": 1778,
+  "own": false,
+  "from": "Ice cream game/assets/models",
+  "bytes": 217552,
+  "lodBytes": 35064
+ },
+ "cust_03": {
+  "file": "cust_03.glb",
+  "source": "people_modern/people_modern_grocery_mom",
+  "label": "黃外套媽媽",
+  "size": [
+   0.584,
+   1.524,
+   0.416
+  ],
+  "rotY": 0,
+  "tris": 6889,
+  "bones": {
+   "hips": "hips",
+   "spine": "spine",
+   "chest": "chest",
+   "neck": "neck",
+   "head": "head",
+   "shoulderL": "shoulder.L",
+   "shoulderR": "shoulder.R",
+   "upperArmL": "upperArm.L",
+   "upperArmR": "upperArm.R",
+   "lowerArmL": "lowerArm.L",
+   "lowerArmR": "lowerArm.R",
+   "handL": "hand.L",
+   "handR": "hand.R",
+   "upperLegL": "upperLeg.L",
+   "upperLegR": "upperLeg.R",
+   "lowerLegL": "lowerLeg.L",
+   "lowerLegR": "lowerLeg.R",
+   "footL": "foot.L",
+   "footR": "foot.R"
+  },
+  "note": "貼圖臉版：用素材庫 2026-12-26 的 kit 與分類檔加 _FT26 重建（tools/models/people_face.py），再減面、擺成自然站姿。",
+  "lod": "cust_03_lod.glb",
+  "lodTris": 1780,
+  "own": false,
+  "from": "Ice cream game/assets/models",
+  "bytes": 242304,
+  "lodBytes": 34824
+ },
+ "cust_04": {
+  "file": "cust_04.glb",
+  "source": "people_modern/people_modern_sign_language",
+  "label": "綠外套青年",
+  "size": [
+   0.616,
+   1.488,
+   0.403
+  ],
+  "rotY": 0,
+  "tris": 6900,
+  "bones": {
+   "hips": "hips",
+   "spine": "spine",
+   "chest": "chest",
+   "neck": "neck",
+   "head": "head",
+   "shoulderL": "shoulder.L",
+   "shoulderR": "shoulder.R",
+   "upperArmL": "upperArm.L",
+   "upperArmR": "upperArm.R",
+   "lowerArmL": "lowerArm.L",
+   "lowerArmR": "lowerArm.R",
+   "handL": "hand.L",
+   "handR": "hand.R",
+   "upperLegL": "upperLeg.L",
+   "upperLegR": "upperLeg.R",
+   "lowerLegL": "lowerLeg.L",
+   "lowerLegR": "lowerLeg.R",
+   "footL": "foot.L",
+   "footR": "foot.R"
+  },
+  "note": "貼圖臉版：用素材庫 2026-12-26 的 kit 與分類檔加 _FT26 重建（tools/models/people_face.py），再減面、擺成自然站姿。",
+  "lod": "cust_04_lod.glb",
+  "lodTris": 1778,
+  "own": false,
+  "from": "Ice cream game/assets/models",
+  "bytes": 273636,
+  "lodBytes": 37500
+ },
+ "cust_05": {
+  "file": "cust_05.glb",
+  "source": "people_modern/people_modern_chic_grandma",
+  "label": "銀髮奶奶",
+  "size": [
+   0.617,
+   1.464,
+   0.513
+  ],
+  "rotY": 0,
+  "tris": 6899,
+  "bones": {
+   "hips": "hips",
+   "spine": "spine",
+   "chest": "chest",
+   "neck": "neck",
+   "head": "head",
+   "shoulderL": "shoulder.L",
+   "shoulderR": "shoulder.R",
+   "upperArmL": "upperArm.L",
+   "upperArmR": "upperArm.R",
+   "lowerArmL": "lowerArm.L",
+   "lowerArmR": "lowerArm.R",
+   "handL": "hand.L",
+   "handR": "hand.R",
+   "upperLegL": "upperLeg.L",
+   "upperLegR": "upperLeg.R",
+   "lowerLegL": "lowerLeg.L",
+   "lowerLegR": "lowerLeg.R",
+   "footL": "foot.L",
+   "footR": "foot.R"
+  },
+  "note": "貼圖臉版：用素材庫 2026-12-26 的 kit 與分類檔加 _FT26 重建（tools/models/people_face.py），再減面、擺成自然站姿。外套是彩色拼布，彩度偏高。",
+  "lod": "cust_05_lod.glb",
+  "lodTris": 1779,
+  "own": false,
+  "from": "Ice cream game/assets/models",
+  "bytes": 257760,
+  "lodBytes": 37456
+ },
+ "cust_06": {
+  "file": "cust_06.glb",
+  "source": "people_elder/people_elder_netbag",
+  "label": "吊帶褲爺爺",
+  "size": [
+   0.564,
+   1.461,
+   0.407
+  ],
+  "rotY": 0,
+  "tris": 6900,
+  "bones": {
+   "hips": "hips",
+   "spine": "spine",
+   "chest": "chest",
+   "neck": "neck",
+   "head": "head",
+   "shoulderL": "shoulder.L",
+   "shoulderR": "shoulder.R",
+   "upperArmL": "upperArm.L",
+   "upperArmR": "upperArm.R",
+   "lowerArmL": "lowerArm.L",
+   "lowerArmR": "lowerArm.R",
+   "handL": "hand.L",
+   "handR": "hand.R",
+   "upperLegL": "upperLeg.L",
+   "upperLegR": "upperLeg.R",
+   "lowerLegL": "lowerLeg.L",
+   "lowerLegR": "lowerLeg.R",
+   "footL": "foot.L",
+   "footR": "foot.R"
+  },
+  "note": "貼圖臉版：用素材庫 2026-12-26 的 kit 與分類檔加 _FT26 重建（tools/models/people_face.py），再減面、擺成自然站姿。",
+  "lod": "cust_06_lod.glb",
+  "lodTris": 1777,
+  "own": false,
+  "from": "Ice cream game/assets/models",
+  "bytes": 223220,
+  "lodBytes": 34568
+ },
+ "cust_07": {
+  "file": "cust_07.glb",
+  "source": "people_kid/people_kid_exam38",
+  "label": "白上衣國中男生",
+  "size": [
+   0.537,
+   1.545,
+   0.405
+  ],
+  "rotY": 0,
+  "tris": 6864,
+  "bones": {
+   "hips": "hips",
+   "spine": "spine",
+   "chest": "chest",
+   "neck": "neck",
+   "head": "head",
+   "shoulderL": "shoulder.L",
+   "shoulderR": "shoulder.R",
+   "upperArmL": "upperArm.L",
+   "upperArmR": "upperArm.R",
+   "lowerArmL": "lowerArm.L",
+   "lowerArmR": "lowerArm.R",
+   "handL": "hand.L",
+   "handR": "hand.R",
+   "upperLegL": "upperLeg.L",
+   "upperLegR": "upperLeg.R",
+   "lowerLegL": "lowerLeg.L",
+   "lowerLegR": "lowerLeg.R",
+   "footL": "foot.L",
+   "footR": "foot.R"
+  },
+  "note": "貼圖臉版：用素材庫 2026-12-26 的 kit 與分類檔加 _FT26 重建（tools/models/people_face.py），再減面、擺成自然站姿。",
+  "lod": "cust_07_lod.glb",
+  "lodTris": 1775,
+  "own": false,
+  "from": "Ice cream game/assets/models",
+  "bytes": 222524,
+  "lodBytes": 36672
+ },
+ "cust_08": {
+  "file": "cust_08.glb",
+  "source": "people_kid/people_kid_newglasses",
+  "label": "紅眼鏡女孩",
+  "size": [
+   0.434,
+   1.165,
+   0.422
+  ],
+  "rotY": 0,
+  "tris": 6899,
+  "bones": {
+   "hips": "hips",
+   "spine": "spine",
+   "chest": "chest",
+   "neck": "neck",
+   "head": "head",
+   "shoulderL": "shoulder.L",
+   "shoulderR": "shoulder.R",
+   "upperArmL": "upperArm.L",
+   "upperArmR": "upperArm.R",
+   "lowerArmL": "lowerArm.L",
+   "lowerArmR": "lowerArm.R",
+   "handL": "hand.L",
+   "handR": "hand.R",
+   "upperLegL": "upperLeg.L",
+   "upperLegR": "upperLeg.R",
+   "lowerLegL": "lowerLeg.L",
+   "lowerLegR": "lowerLeg.R",
+   "footL": "foot.L",
+   "footR": "foot.R"
+  },
+  "note": "貼圖臉版：用素材庫 2026-12-26 的 kit 與分類檔加 _FT26 重建（tools/models/people_face.py），再減面、擺成自然站姿。",
+  "lod": "cust_08_lod.glb",
+  "lodTris": 1765,
+  "own": false,
+  "from": "Ice cream game/assets/models",
+  "bytes": 207600,
+  "lodBytes": 39728
+ },
+ "staff": {
+  "file": "staff.glb",
+  "source": "people_modern/people_modern_staff",
+  "label": "冰淇淋店店員",
+  "size": [
+   0.539,
+   1.518,
+   0.441
+  ],
+  "rotY": 0,
+  "tris": 4480,
+  "bones": {
+   "hips": "hips",
+   "spine": "spine",
+   "chest": "chest",
+   "neck": "neck",
+   "head": "head",
+   "shoulderL": "shoulder.L",
+   "shoulderR": "shoulder.R",
+   "upperArmL": "upperArm.L",
+   "upperArmR": "upperArm.R",
+   "lowerArmL": "lowerArm.L",
+   "lowerArmR": "lowerArm.R",
+   "handL": "hand.L",
+   "handR": "hand.R",
+   "upperLegL": "upperLeg.L",
+   "upperLegR": "upperLeg.R",
+   "lowerLegL": "lowerLeg.L",
+   "lowerLegR": "lowerLeg.R",
+   "footL": "foot.L",
+   "footR": "foot.R"
+  },
+  "nodes": [
+   "hand_L",
+   "hand_R"
+  ],
+  "faces": {
+   "hurt": "staff_face_hurt.webp",
+   "happy": "staff_face_happy.webp"
+  },
+  "note": "貼圖臉版：用素材庫 2026-12-26 的 kit 與分類檔加 _FT26 重建（tools/models/staff.py），再減面、擺成自然站姿。多人模式的別人。圍裙與船形帽是材質 tint（白底），把複製出來的 tint.color 設成玩家顏色即可，其他材質不受影響。骨架與客人相同，直接套 npc.js 的 pose／ik。hand_R、hand_L 是手掌中心的空節點，靜止時 Y 朝上、+Z 朝前。換表情：把 skin 材質的 map 換成 faces 裡的圖（flipY=false、SRGBColorSpace）。",
+  "lod": "staff_lod.glb",
+  "lodTris": 1476,
+  "own": false,
+  "from": "Ice cream game/assets/models",
+  "bytes": 139312,
+  "lodBytes": 31984,
+  "facesBytes": 12696
+ },
+ "chef": {
+  "file": "chef.glb",
+  "source": [
+   "people_modern/people_modern_staff",
+   "armor/armor_chef"
+  ],
+  "label": "廚師（隊友）",
+  "size": [
+   0.539,
+   1.818,
+   0.441
+  ],
+  "rotY": 0,
+  "tris": 5669,
+  "bones": {
+   "hips": "hips",
+   "spine": "spine",
+   "chest": "chest",
+   "neck": "neck",
+   "head": "head",
+   "shoulderL": "shoulder.L",
+   "shoulderR": "shoulder.R",
+   "upperArmL": "upperArm.L",
+   "upperArmR": "upperArm.R",
+   "lowerArmL": "lowerArm.L",
+   "lowerArmR": "lowerArm.R",
+   "handL": "hand.L",
+   "handR": "hand.R",
+   "upperLegL": "upperLeg.L",
+   "upperLegR": "upperLeg.R",
+   "lowerLegL": "lowerLeg.L",
+   "lowerLegR": "lowerLeg.R",
+   "footL": "foot.L",
+   "footR": "foot.R"
+  },
+  "nodes": [
+   "hand_L",
+   "hand_R",
+   "hat"
+  ],
+  "faces": {
+   "hurt": "staff_face_hurt.webp",
+   "happy": "staff_face_happy.webp"
+  },
+  "note": "店員換上主廚帽，圍裙和帽子的冰淇淋徽章都已拿掉。圍裙是材質 tint（白底），設 color 換玩家顏色；帽子是掛在 head 骨頭下的節點 hat（材質 hat），可隱藏或換色。表情圖共用 staff 的。骨架、hand_L／hand_R 和 staff 相同。",
+  "lod": "chef_lod.glb",
+  "lodTris": 1913,
+  "own": false,
+  "from": "staff.glb＋主廚帽",
+  "bytes": 150236,
+  "lodBytes": 40912,
+  "facesBytes": 12696
+ }
+}

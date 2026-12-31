@@ -1,0 +1,11 @@
+// 五種畫面大小：首頁、剛進場、煮菜中（拿盤子）、拿圍欄、對客人出餐、著火。截圖自己看，並量數字。用法見 play_env.mjs
+import { open, ok, sheet, finish } from './play_env.mjs';
+import fs from 'node:fs';
+// 文字重疊的判斷直接用介面測試的 scan（ui_env.mjs），接在真的遊戲上
+const src = fs.readFileSync(new URL('./ui_env.mjs', import.meta.url), 'utf8'), scan = src.slice(src.indexOf('function scan(end)'), src.indexOf('export async function finish')), text = async (g, k) => { const l = await g.p.evaluate(`(${scan})(false)`); ok(!l.length, `${k} 文字沒有重疊或被蓋住`, l.slice(0, 5).join('；')); };
+for (const [w, h, touch, dpr] of [[320, 568, true, 2], [390, 844, true, 3], [844, 390, true, 3], [568, 320, true, 2], [1440, 900, false, 1]]) {
+  const t = `${w}x${h}`, n = [], home = await open(w, h, { touch, dpr, solo: false }); await home.ms(700); await home.shot('z_' + t + '_首頁'); await text(home, t + ' 首頁'); n.push('z_' + t + '_首頁'); await home.p.close();
+  const g = await open(w, h, { cash: 0, touch, dpr }), shot = async k => { k = `z_${t}_${k}`; await g.shot(k); n.push(k); await text(g, k.slice(2)); }; const goal = await g.ev(() => [document.getElementById('hud').innerText.slice(0, 60), JSON.stringify(__game.S.info.goal)]); console.log(' ', t, '進場 HUD：', goal.join(' / ').replace(/\n/g, ' ')); await shot('進場'); await g.ms(9000);
+  await g.ev(() => { T.give('plate', { items: [['bun'], ['patty', 'whole', 'cooked'], ['lettuce', 'chopped']] }); T.at('cell:i2'); }); await g.ms(700); await shot('盤子'); await g.ev(() => { T.give('fence'); Object.assign(__game.cam, { x: -4.6, z: 1, yaw: 0, pitch: -.1 }); }); await g.ms(600); await shot('圍欄'); await g.ev(() => { T.st().cells.s1.fire = { hp: 1.5, t: 0 }; T.give('extinguisher'); T.at('cell:s1'); }); await g.ms(900); await shot('著火'); await g.ev(() => { T.st().cells.s1.fire = null; T.give('bowl', { items: [['tomato', 'mashed', 'cooked']] }); }); for (let i = 0; i < 80 && !await g.ev(() => Object.values(T.st().guests).some(g => g.state === 'wait')); i++) await g.ms(500); await g.ev(() => { const x = Object.values(T.st().guests).find(g => g.state === 'wait'); if (x) T.at('guest:' + x.seat); }); await g.ms(900); await shot('客人'); const i = await g.ev(() => __game.info()); ok(true, `${t} dpr ${dpr}：${JSON.stringify(i)}`); await sheet('z_' + t, n, w > h ? 3 : 6, w > h ? 640 : 320); await g.p.close();
+}
+await finish('畫面大小');

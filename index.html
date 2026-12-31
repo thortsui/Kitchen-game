@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#86cdae">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="format-detection" content="telephone=no">
+<!-- 遊戲名稱只有這裡和 manifest.webmanifest；改名用 node tools/ui/name.mjs 新名稱，兩邊一起換。首頁大標題讀 <title> -->
+<title>廚房大亂鬥</title>
+<meta name="description" content="黏土風第一人稱廚房：切菜、煎煮、出餐，和朋友一起把整間廚房蓋起來。單人或最多 6 人連線。">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/icon-64.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body data-screen="home">
+<canvas id="view"></canvas>
+
+<!-- 遊戲中 -->
+<div id="hud">
+  <div id="marks" aria-hidden="true"></div>
+  <div id="aim"></div>
+  <div id="why" role="status"></div>
+  <div id="edges" aria-hidden="true"></div>
+  <div id="top">
+    <section id="goal"><div class="gline"><b id="gname"></b><span id="gnum"></span></div><div class="gbar"><i></i></div><div id="mine"><span class="coin"></span><span id="mtext">我賺的</span><b id="mcash">$0</b></div></section>
+    <section id="teach" hidden><div class="thead"><b id="tnum"></b><button type="button" id="tskip" class="text">略過教學</button></div><p id="ttext"></p></section>
+    <div id="notes" role="status"></div>
+  </div>
+  <div id="stick"><i id="knob"></i></div>
+  <button type="button" id="btnThrow" class="act"><i class="ring"></i><span class="label">丟</span><kbd>F</kbd></button>
+  <button type="button" id="btnDash" class="act"><i class="ring"></i><span class="label">衝刺</span><kbd>Shift</kbd></button>
+  <button type="button" id="btnAct" class="act off"><i class="ring"></i><span class="label">互動</span><kbd>E</kbd></button>
+</div>
+
+<!-- 首頁 -->
+<main id="home" class="screen">
+  <div class="slot"></div>
+  <header><img src="icons/badge.webp" width="480" height="480" alt=""><h1 id="title"></h1></header>
+  <form id="hform" class="card" autocomplete="off">
+    <label for="name">你的名字</label>
+    <input id="name" maxlength="8" placeholder="可不填，會自動取名" enterkeyhint="done" spellcheck="false">
+    <div id="hnew">
+      <button type="button" id="bmatch" class="big">自由配對</button>
+      <div class="row two"><button type="button" id="bhost" class="big green">開房間</button><button type="button" id="bsolo" class="big wood">單人模式</button></div>
+      <div class="or"><span>或輸入房號加入</span></div>
+      <div class="row"><input id="code" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="6 位數房號" aria-label="房號"><button type="button" id="bjoin" class="green">加入</button></div>
+    </div>
+    <div id="hlink" hidden><p>要加入的房間 <b id="lcode"></b></p><button type="submit" class="big">加入房間</button><button type="button" id="bother" class="text">開房間或輸入別的房號</button></div>
+    <p id="herr" class="err" role="alert"></p>
+  </form>
+</main>
+
+<!-- 等待室 -->
+<main id="lobby" class="screen">
+  <section class="card qr"><div class="slot"></div><canvas id="qr" width="10" height="10"></canvas>
+    <div class="codebox"><span>房號</span><b id="rcode"></b><button type="button" id="bcopy" class="text">複製連結</button></div>
+    <div class="skins"><h3>你的圍裙</h3><div id="lskin"></div></div></section>
+  <section class="card who"><h2>廚師 <b id="pn"></b></h2><ul id="plist"></ul><p id="ptip"></p></section>
+  <footer><button type="button" id="bexit" class="ghost">離開</button><button type="button" id="bguide" class="ghost">玩法</button><button type="button" id="bstart" class="big">開始遊戲</button></footer>
+</main>
+
+<nav id="tools"><button type="button" id="bfull" aria-label="全螢幕"></button><button type="button" id="bmute" aria-label="靜音"></button><button type="button" id="bset" aria-label="設定和邀請朋友"></button><button type="button" id="bquit" aria-label="離開"></button></nav>
+
+<!-- 蓋在上面的視窗 -->
+<div id="help" class="veil" role="dialog" aria-modal="true" aria-labelledby="hptitle" hidden><div class="card sheet"><header><h2 id="hptitle">玩法</h2><button type="button" class="close" aria-label="關閉">✕</button></header><div id="hbody" class="scroll"></div></div></div>
+<div id="setup" class="veil" role="dialog" aria-modal="true" aria-labelledby="sttitle" hidden><div class="card sheet"><header><h2 id="sttitle">設定</h2><button type="button" class="close" aria-label="關閉">✕</button></header><div class="scroll">
+  <section id="invite"><h3>邀請朋友</h3><p id="itext"></p><button type="button" id="binvite" class="green">開放朋友加入</button>
+    <div id="icode" hidden><canvas id="iqr" width="10" height="10"></canvas><div><p>房號</p><b id="inum"></b><button type="button" id="icopy" class="text">複製連結</button></div></div></section>
+  <section id="crew"><h3>這間廚房的廚師</h3><ul id="clist"></ul></section>
+  <section><h3><label for="sens">視角靈敏度</label><output id="sensv"></output></h3><input id="sens" type="range" min="0.4" max="2.4" step="0.1"></section>
+  <section class="switches"><button type="button" id="bmusic" class="ghost" aria-pressed="true"></button><button type="button" id="bhelp" class="ghost">看玩法</button><button type="button" id="bteach" class="ghost">再看一次教學</button></section>
+</div></div></div>
+<div id="busy" class="veil" hidden><div class="card box"><i class="spin"></i><h2 id="btext"></h2><button type="button" id="bcancel" class="ghost">取消</button></div></div>
+<div id="pause" class="veil" role="alertdialog" aria-labelledby="ptitle" hidden><div class="card box"><h2 id="ptitle">等房主回來</h2><div class="count"><b id="pleft"></b></div><p id="ptext">房主暫時離開或斷線，遊戲先暫停。時間到還沒回來，房間就會結束，你賺的錢會留著。</p><button type="button" id="pleave" class="ghost">離開</button></div></div>
+<div id="ask" class="veil" role="alertdialog" aria-labelledby="atitle" hidden><div class="card box"><h2 id="atitle"></h2><p id="atext"></p><div class="row"><button type="button" id="ano" class="big"></button><button type="button" id="ayes" class="ghost"></button></div></div></div>
+<div id="toast" role="status"></div>
+<noscript>請開啟 JavaScript 才能遊玩。</noscript>
+<script type="module" id="main" src="js/main.js"></script>
+</body>
+</html>
