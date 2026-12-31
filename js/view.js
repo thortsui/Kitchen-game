@@ -7,7 +7,7 @@ import { flyAt, isOpen, needOf, partsOf, isPan } from './rules.js';
 import { models, mats, own } from './assets.js';
 import { Pool, Outline, drawItem, drawModel, prepItems, setItemClock, juiceOf, paintColor, foodModel, mx, tall, soupColor, ITEM_MODELS } from './view_items.js';
 import { Room } from './view_room.js';
-import { GuestView, Person, TEAM } from './view_people.js';
+import { GuestView, Person, TEAM, dyeable } from './view_people.js';
 import { Actor, tapOf } from './view_actor.js';
 import { Hands, FREE, mirror } from './hands.js';
 import { gripOf, BEATS, HIT } from './view_moves.js';
@@ -15,6 +15,8 @@ import { FX, COL } from './fx.js';
 import { V, clamp, damp, ease, back, rr, yawQ, fwd, rgt, UP, X1, Z1, lin } from './view_kit.js';
 
 const Q = THREE.Quaternion, M4 = THREE.Matrix4, H = Math.PI / 2, WHITE = new THREE.Color(1, 1, 1), DARK = new THREE.Color(.02, .02, .03), SUN = V(-3.4, 8, -2.6);
+/** 3D 畫面的像素總量：4K 螢幕配內建顯示晶片時，照螢幕畫滿會跑不動。文字和按鈕是網頁元件，不受影響 */
+const PIX = { max: 2.8e6, strong: 8.3e6, low: 1.3e6 }, STRONG = /NVIDIA|GeForce|Radeon (RX|Pro)|Arc\(TM\)|Apple/i;
 const raw = k => juiceOf({ kind: k });
 /** 放在格子上時額外轉的角度：鍋柄朝外、刀柄朝右前 */
 const REST = (it, c) => { if (c.type === 'stove' && it.kind === 'pan') return Math.sin(c.yaw) * 0 + (/[13]$|g2|t2/.test(c.id) ? -1.92 : -1.22); return { knife: .25, hammer: .2, chainsaw: c.site ? .1 : 0, drill: 0, extinguisher: H }[it.kind] || 0; };
@@ -22,16 +24,36 @@ const REST = (it, c) => { if (c.type === 'stove' && it.kind === 'pan') return Ma
 export class View {
   constructor(canvas, S) {
     this.S = S; this.canvas = canvas; const r = this.r = new THREE.WebGLRenderer({ canvas, antialias: true, stencil: true, powerPreference: 'high-performance' }); r.debug.checkShaderErrors = false; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.shadowMap.autoUpdate = false; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.12; r.info.autoReset = false;
-    const s = this.scene = new THREE.Scene(); s.background = new THREE.Color(0xbfe0ee); this.cam = new THREE.PerspectiveCamera(62, 1, .04, 40); this.cam.rotation.order = 'YXZ'; this.ratio = Math.min(2, devicePixelRatio || 1); this.top = this.ratio; this.t = 0; this.last = new Map(); this.from = new Map(); this.mates = new Map(); this.guests = new Map(); this.ghosts = []; this.pours = []; this.kick = V(); this.push = V(); this.stats = {}; this.size(); addEventListener('resize', () => this.size());
+    const s = this.scene = new THREE.Scene(); s.background = new THREE.Color(0xbfe0ee); this.cam = new THREE.PerspectiveCamera(62, 1, .04, 40); this.cam.rotation.order = 'YXZ'; { const g = r.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); this.budget = x && STRONG.test(g.getParameter(x.UNMASKED_RENDERER_WEBGL)) ? PIX.strong : PIX.max; } this.fine = 1; this.warm = []; this.keep = []; this.met = new Set(); this.t = 0; this.last = new Map(); this.from = new Map(); this.mates = new Map(); this.guests = new Map(); this.ghosts = []; this.pours = []; this.kick = V(); this.push = V(); this.stats = {}; this.size(); addEventListener('resize', () => this.size());
   }
   /** 模型下載好之後才呼叫 */
-  init() {
+  async init() {
     const { scene: s, r } = this, pm = new THREE.PMREMGenerator(r); s.environment = pm.fromScene(new RoomEnvironment(), .04).texture; s.environmentIntensity = .5; pm.dispose(); prepItems(); { const g = new THREE.TorusGeometry(.13, .008, 8, 40); g.rotateX(H); own('mark', [[g, 'flat', 0xffffff]]); }
     const hemi = this.hemi = new THREE.HemisphereLight(0xffffff, 0xe2d3bf, 1.05), sun = this.sun = new THREE.DirectionalLight(0xfff0dc, 1.7); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 16 }); sun.shadow.bias = -.0008; sun.shadow.normalBias = .02; sun.shadow.intensity = .72; for (const l of [hemi, sun]) l.layers.enable(1); s.add(hemi, sun, sun.target);
     this.fx = new FX(s); this.room = new Room(s, this.fx); this.live = new Pool(s, ITEM_MODELS, { live: true, name: 'live', max: 200 }); this.hold = new Pool(s, ITEM_MODELS.filter(k => !/^crate_|^plaque|cement_bag/.test(k)), { live: true, name: 'hold', max: 24, cast: false }); this.edge = new Outline(s); this.white = new THREE.Color(0xffffff);
-    this.hands = new Hands(s, models.bowl.parts[0] && mats[models.bowl.parts[0].mat].normalMap); this.me = new Actor(); this.free = { R: null, L: null }; this.ready = true;
+    this.hands = new Hands(s, models.bowl.parts[0] && mats[models.bowl.parts[0].mat].normalMap); this.me = new Actor(); this.free = { R: null, L: null }; await this.prepare(); this.ready = true;
   }
-  size() { const c = this.canvas, w = innerWidth, h = innerHeight; this.w = w; this.h = h; this.cam.aspect = w / h; this.fov = w < h ? 76 : 62; this.cam.fov = this.fov; this.cam.updateProjectionMatrix(); this.r.setPixelRatio(this.ratio); this.r.setSize(w, h, false); }
+  /* 顯示卡第一次畫到某種材質才編譯程式、上傳貼圖，那一格會停 0.1～0.5 秒。所以載入時先把所有東西畫在一個小角落，進場後就不會頓 */
+  async prepare() {
+    const { scene: s, r, cam: c, fx } = this, P = V(0, 1.5, -1), M = mx(0, 1.5, -1, 0, .001); c.position.set(0, 1.5, 0); c.rotation.set(0, 0, 0); c.updateMatrixWorld(true); this.light({}, false); this.room.update(0, stageOf(this.S.saves.load().cash), 3);
+    for (const p of [this.room.shell, this.room.furn, this.live, this.hold]) for (const [k, S] of p.sets) { if (!S.n) p.draw(S.ids.keys().next().value, k, M, null); S.B.visible = true; } this.edge.begin(); this.edge.add(models.blob.parts[0].geo, M);
+    for (const b of fx.parts) b.add({ p: P.clone(), v: V(), r: .001, g: 0, c: WHITE }); fx.soft.add(0, 1.5, -1, .001, WHITE, WHITE, 1); fx.update(0, c);
+    const chef = new Person(s, 'chef', TEAM[0]), tag = new THREE.Mesh(new THREE.PlaneGeometry(.001, .001), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(document.createElement('canvas')), transparent: true, toneMapped: false })); tag.position.copy(P); s.add(tag); this.keep.push(chef, tag); // 留著不釋放，程式才不會跟著最後一個客人被刪掉
+    /* 客人還沒下載，先照他們的材質組合（有沒有底圖、頂點顏色是三個還是四個數字）做替身，把程式編譯好 */
+    const old = chef.near.find(o => o.isSkinnedMesh && o.material.normalMap), n = old.geometry.attributes.position.count; for (const size of [3, 4]) for (const map of [old.material.map, null]) { const g = old.geometry.clone(), m = old.material.clone(); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * size).fill(1), size)); m.map = map; const o = new THREE.SkinnedMesh(g, dyeable(m)); o.bind(old.skeleton, old.bindMatrix); o.frustumCulled = false; o.receiveShadow = true; chef.body.add(o); }
+    const hid = []; s.traverse(o => { if (o.isMesh && (!o.visible || o.frustumCulled)) { hid.push([o, o.visible, o.frustumCulled]); o.visible = true; o.frustumCulled = false; } }); await this.compile(s); r.shadowMap.needsUpdate = true; r.setViewport(0, 0, 4, 4); r.render(s, c); r.shadowMap.needsUpdate = true; r.render(s, c);
+    for (const [o, v, f] of hid) { o.visible = v; o.frustumCulled = f; } s.remove(chef.g, tag); fx.clear(); fx.update(0, c); this.live.begin(); this.live.end(); this.hold.begin(); this.hold.end(); this.edge.begin(); this.edge.end(); this.room.key = ''; this.size();
+  }
+  /** 一次送出全部要編譯的程式，讓顯示卡驅動同時處理；太久就不等了，照樣能玩 */
+  compile(o) { return Promise.race([this.r.compileAsync(o, this.cam, this.scene), new Promise(k => setTimeout(k, 6000))]).catch(() => { }); }
+  /** 客人的模型是開始之後才在背景下載：下載好就分幾格上傳貼圖、畫一次，不要等他走進門才做 */
+  guest(key) {
+    let p; const L = 5, warm = { push: f => this.warm.push(() => { try { f(); } catch (e) { console.warn('客人預先準備失敗 ' + key, e); this.met.add(key); } }) }; warm.push(() => { p = new Person(this.scene, key); p.g.visible = false; this.keep.push(p); this.compile(p.g).then(() => { for (const t of new Set(p.own.flatMap(m => [m.map, m.normalMap]))) if (t) warm.push(() => this.r.initTexture(t)); warm.push(() => {
+      const { r, scene: s, cam: c } = this, bg = s.background, on = []; p.g.visible = true; p.g.traverse(o => { if (o.isMesh) { on.push([o, o.visible]); o.visible = true; o.layers.set(L); } }); for (const l of [this.hemi, this.sun]) l.layers.enable(L); c.layers.set(L); s.background = null; r.shadowMap.needsUpdate = true; r.setViewport(0, 0, 4, 4); r.render(s, c); r.shadowMap.needsUpdate = true; s.background = bg; c.layers.set(0); r.setViewport(0, 0, this.w, this.h); for (const [o, v] of on) o.visible = v; this.scene.remove(p.g); this.met.add(key); }); }); });
+  }
+  /** 3D 畫面降一點解析度（k 是倍率）。已經到底就回傳 false */
+  soften(k) { const was = this.ratio; this.fine = Math.max(this.low / this.top, this.fine * k); this.size(); return this.ratio < was - .001; }
+  size() { const c = this.canvas, w = innerWidth, h = innerHeight; this.top = Math.min(2, devicePixelRatio || 1, Math.sqrt(this.budget / (w * h))); this.low = Math.min(this.top, clamp(Math.sqrt(PIX.low / (w * h)), .4, 1)); this.ratio = Math.max(this.low, this.top * this.fine); this.w = w; this.h = h; this.cam.aspect = w / h; this.fov = w < h ? 76 : 62; this.cam.fov = this.fov; this.cam.updateProjectionMatrix(); const r = this.r, d = r.getDrawingBufferSize(this.dim ||= new THREE.Vector2()); if (d.x !== Math.floor(w * this.ratio) || d.y !== Math.floor(h * this.ratio) || r.getPixelRatio() !== this.ratio) r.setDrawingBufferSize(w, h, this.ratio); else r.setViewport(0, 0, w, h); }
 
   /* ================= 位置 ================= */
   /** ref 指到的點：動作要碰到的地方（世界座標） */
@@ -95,7 +117,7 @@ export class View {
     live.begin(); hold.begin(); edge.begin(); const eB = (g, k, m, col) => { live.draw(g, k, m, col); if (this.hot) edge.add(g, m); }; this.hot = false; const hotOk = P.look?.ok; edge.mat.color.set(hotOk ? 0xffdf3a : 0xffffff);
     if (st) { this.cells(st, P, eB); this.looseOnes(st, P, eB); this.people(st, P, dt, eB); if (play) this.mine(st, P, dt); else { this.hands.g.visible = false; } this.flying(dt); }
     live.end(); hold.end(); edge.end((Math.sin(this.t * 6) + 1) / 2); if (!play || !this.washing) fx.water.visible = !!this.washing; fx.update(dt, c); this.light(P, play); const over = play && !this.handBusy; this.hands.layer(over ? 1 : 0); for (const q of hold.sets.values()) q.B.layers.set(over ? 1 : 0);
-    const r = this.r; r.info.reset(); this.odd = !this.odd; if (this.odd) r.shadowMap.needsUpdate = true; c.layers.set(0); r.autoClear = true; r.render(this.scene, c); if (over) { r.autoClear = false; r.clearDepth(); c.layers.set(1); const bg = this.scene.background; this.scene.background = null; r.render(this.scene, c); this.scene.background = bg; c.layers.set(0); }
+    const r = this.r; r.info.reset(); this.warm.shift()?.(); this.odd = !this.odd; if (this.odd) r.shadowMap.needsUpdate = true; c.layers.set(0); r.autoClear = true; r.render(this.scene, c); if (over) { r.autoClear = false; r.clearDepth(); c.layers.set(1); const bg = this.scene.background; this.scene.background = null; r.render(this.scene, c); this.scene.background = bg; c.layers.set(0); }
     this.cost = damp(this.cost || 0, performance.now() - t0, 3, dt); for (const [k, o] of this.last) if (this.t - (o.seen || 0) > 4) this.last.delete(k);
   }
   light(P, play) { const T = this.sun.target.position, c = this.cam; const f = fwd(c.rotation.y); T.set(clamp(c.position.x + f.x * 2.2, -5, 5), 0, clamp(c.position.z + f.z * 2.2, -3, 3)); T.x = Math.round(T.x * 4) / 4; T.z = Math.round(T.z * 4) / 4; this.sun.position.copy(T).add(SUN); this.sun.target.updateMatrixWorld(); }
@@ -139,7 +161,7 @@ export class View {
   }
   /* ---------- 隊友、客人 ---------- */
   people(st, P, dt, emit) {
-    const seen = new Set(); for (const k in st.guests) { const g = st.guests[k]; if (!models['cust_0' + (g.look + 1)]?.scene) continue; let v = this.guests.get(g.seat); if (v && v.id !== g.id) { v.dispose(); v = null; } if (!v) this.guests.set(g.seat, v = new GuestView(this.scene, g)); seen.add(g.seat); v.update(dt, g, guestAt(g), this.t, this.fx, (key, m) => drawModel(key, m, this.live.emit), this.eye); v.p.outline(P.ref === 'guest:' + g.seat && g.state === 'wait'); } for (const [k, v] of this.guests) if (!seen.has(k)) { v.dispose(); this.guests.delete(k); }
+    const seen = new Set(); for (const k in st.guests) { const g = st.guests[k]; if (!this.met.has('cust_0' + (g.look + 1))) continue; let v = this.guests.get(g.seat); if (v && v.id !== g.id) { v.dispose(); v = null; } if (!v) this.guests.set(g.seat, v = new GuestView(this.scene, g)); seen.add(g.seat); v.update(dt, g, guestAt(g), this.t, this.fx, (key, m) => drawModel(key, m, this.live.emit), this.eye); v.p.outline(P.ref === 'guest:' + g.seat && g.state === 'wait'); } for (const [k, v] of this.guests) if (!seen.has(k)) { v.dispose(); this.guests.delete(k); }
     const on = new Set(); for (const m of this.S.mates()) { let v = this.mates.get(m.id); if (!v) this.mates.set(m.id, v = new MateView(this, m)); on.add(m.id); v.update(dt, m, st, P, emit); } for (const [k, v] of this.mates) if (!on.has(k)) { v.dispose(); this.mates.delete(k); }
   }
   /** 按住的動作：補上目標點 */

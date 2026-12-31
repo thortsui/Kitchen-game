@@ -18,7 +18,7 @@ function ik(a, b, c, t, pole) { const A = wp(a), B = wp(b), C = wp(c), l1 = A.di
 const mid = new Map();
 function midOf(t) { if (!t?.image) return .8; if (!mid.has(t)) { const c = document.createElement('canvas'); c.width = c.height = 24; const g = c.getContext('2d', { willReadFrequently: true }); let v = .5; try { g.drawImage(t.image, 0, 0, 24, 24); const d = g.getImageData(0, 0, 24, 24).data, l = []; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 128) { const f = q => Math.pow(d[i + q] / 255, 2.2); l.push(f(0) * .3 + f(1) * .59 + f(2) * .11); } l.sort((a, b) => a - b); if (l.length) v = l[l.length >> 1]; } catch { } mid.set(t, Math.max(.02, v)); } return mid.get(t); }
 /** 讓材質可以整個染成一個顏色：原本的顏色只留明暗（相對中間亮度），所以不管膚色深淺都會蓋過去，五官還看得到 */
-function dyeable(m) {
+export function dyeable(m) {
   const u = m.userData.dye = { k: { value: 0 }, c: { value: new THREE.Color() }, mid: { value: m.map ? midOf(m.map) : .5 }, on: { value: m.map && /skin|face/.test(m.name) ? 1 : 0 } };
   m.onBeforeCompile = h => { h.uniforms.dyeK = u.k; h.uniforms.dyeC = u.c; h.uniforms.dyeMid = u.mid; h.uniforms.dyeFace = u.on; h.fragmentShader = h.fragmentShader.replace('#include <common>', '#include <common>\nuniform float dyeK, dyeMid, dyeFace; uniform vec3 dyeC;').replace('#include <color_fragment>', `
     #include <color_fragment>

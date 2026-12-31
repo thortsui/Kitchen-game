@@ -28,6 +28,13 @@ class Hud {
     if (this.S) return this; this.S = S; this.place = new Placer(); this.ticks = new Map(); this.pans = new Map(); this.tags = new Map(); this.sides = new Map(); this.list = []; this.boxes = []; this.boxAt = 0; this.clock = 0; this.diff = null; this.guide = new Guide(S, this);
     this.label = $('btnAct').querySelector('.label'); this.lib = 0; S.on('event', e => this.event(e)); S.on('room', i => this.room(i)); S.on('end', () => this.clear()); S.on('cash', ({ v }) => { const e = $('mine'); e.classList.remove('up'); void e.offsetWidth; e.classList.add('up'); this.note(`賺到 ${money(v)}`, 'gold', 'cash'); }); this.room(S.info); return this;
   }
+  /** 卡片、圓圈、陰影第一次出現時，瀏覽器也要編譯繪圖程式，會頓 0.2～0.5 秒。所以在首頁先用幾乎看不見的透明度各畫一次，一下子就收掉 */
+  warm() {
+    if (document.body.dataset.screen === 'play') return;
+    const add = (to, c, html, css = '') => { const e = el('div', c); e.innerHTML = html; e.style.cssText = css; $(to).append(e); return e; }, at = (x, y) => `transform:translate(${x}.3px,${y}.6px)`, dish = '<div class="dish"><span class="ic"></span><b>沙拉</b></div><ul class="parts"><li><span class="ic"></span><span>碎番茄</span></li><li><span class="ic"></span><span>碎生菜</span></li></ul>', ring = '--k:.4;--c:#d3301a';
+    const l = [add('marks', 'tick full', dish, at(20, 120)), add('marks', 'tick full focus', dish, at(20, 230)), add('marks', 'tick mini ok', dish, at(190, 120)), add('marks', 'stem', '', at(200, 200) + ';height:30px'), add('marks', 'pan', `<i style="${ring}"></i><b></b>`, at(190, 250)), add('marks', 'pan warn', `<i style="${ring}"></i><b>快焦了</b>`, at(190, 300)), add('marks', 'tag', '隊友', at(20, 330)), add('marks', 'arrow', '', at(150, 340)), add('notes', 'note gold', '<span>賺到</span>'), add('notes', 'note bad', '<span>起火</span>'), add('edges', 'L fire', '<span>著火了</span>', 'top:380px'), add('edges', 'R smoke', '<span>快焦了</span>', 'top:380px')];
+    const w = $('why'), a = $('aim'), b = $('btnAct'); w.textContent = '先做好'; a.classList.add('on'); b.style.setProperty('--k', .5); document.body.dataset.warm = '1'; const cool = () => { if (!document.body.dataset.warm) return; delete document.body.dataset.warm; for (const e of l) e.remove(); w.textContent = ''; a.classList.remove('on'); b.style.setProperty('--k', 0); }; this.S.on('room', cool); setTimeout(cool, 900);
+  }
   clear() { for (const m of [this.ticks, this.pans, this.tags, this.sides]) { for (const o of m.values()) { o.e.remove(); o.stem?.remove(); } m.clear(); } this.list = []; $('notes').replaceChildren(); this.diff = null; $('why').textContent = ''; $('why').className = ''; this.guide.stop(); }
   /** 金額和大目標 */
   room(i) {

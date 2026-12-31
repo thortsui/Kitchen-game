@@ -1,11 +1,12 @@
 // 進入點：把連線（session）、畫面（view）、操作（input）、介面（ui、hud、sound）接在一起，並負責走路、準心、每一格的順序。
 import { createSession } from './session.js';
 import { walk } from './layout.js';
-import { MOVE, THROW } from './config.js';
-import { loadAssets, icon } from './assets.js';
+import { MOVE, THROW, DISHES } from './config.js';
+import { loadAssets, onLate, icon, icons, openStudio } from './assets.js';
 import { View } from './view.js';
 import { Input } from './input.js';
 import { clamp, damp } from './view_kit.js';
+import { partKey } from './ico.js';
 import { initUI } from './ui.js';
 import { initHUD, hud } from './hud.js';
 import { initSound, sound } from './sound.js';
@@ -31,12 +32,21 @@ S.on('event', e => view.event(e)); S.on('fix', ({ x, z }) => { cam.x = x; cam.z 
 let was = null; function entered() { const p = S.self; Object.assign(cam, { x: p.x, z: p.z, yaw: p.yaw || 0, pitch: -.28 }); view.clear(); G.ref = null; }
 
 /* ---------- 每一格 ---------- */
-let last = 0, slow = 0; const frames = [];
+let last = 0; const frames = [];
 function tick(now) {
-  requestAnimationFrame(tick); const dt = Math.min(.1, Math.max(0, (now - last) / 1000)); frames.push(now - last); if (frames.length > 120) frames.shift(); last = now; if (window.__game.hold) return; S.update(dt); step(dt); sharp(dt);
+  requestAnimationFrame(tick); const ms = now - last, dt = Math.min(.1, Math.max(0, ms / 1000)); frames.push(ms); if (frames.length > 120) frames.shift(); last = now; if (window.__game.hold) return; S.update(dt); step(dt); sharp(ms);
 }
-/** 手機跟不上時自動降低解析度，順了也不升回去（避免一直切換） */
-function sharp(dt) { if (document.hidden || dt > .09 || !view.ready || screen() !== 'play') return; slow = clamp(slow + (dt > 1 / 45 ? dt : -dt * 1.5), 0, 2.5); if (slow >= 2 && view.ratio > 1) { view.ratio = Math.max(1, view.ratio - .3); slow = 0; view.size(); } }
+/** 跟不上時自動降低 3D 解析度。每 0.6 秒看一次平均（去掉最慢的一成，偶爾頓一格不算）；很慢就立刻降，只慢一點要連續兩次。
+ *  降了沒變快（瓶頸不在顯示卡，或瀏覽器鎖在 30 格）就還原，兩次都沒用就不再試。順了 15 秒會試著升一級，升了又慢就退回去、以後不再升，所以不會來回跳。 */
+const SLOW = 1000 / 54, Z = { t: [], sum: 0, wait: 0, bad: 0, good: 0, was: null, fail: 0, up: 0 };
+const forget = () => { Z.t = []; Z.sum = 0; };
+function sharp(ms) {
+  if (document.hidden || !view.ready || ms > 400 || screen() !== 'play') { forget(); Z.bad = 0; if (screen() !== 'play') Z.wait = 2; return; } if (view.warm.length) return forget(); Z.t.push(ms); Z.sum += ms; if (Z.sum < 600) return; const l = Z.t.sort((a, b) => a - b), k = l.slice(0, Math.max(1, Math.floor(l.length * .9))), av = k.reduce((a, b) => a + b, 0) / k.length; forget(); if (Z.wait > 0) { Z.wait--; return; }
+  if (Z.was) { const o = Z.was; Z.was = null; if (av > o.av * .95) { view.fine = o.fine; view.size(); Z.fail++; Z.wait = 12; Z.bad = 0; return; } Z.fail = 0; }
+  const slow = av > SLOW, fine = view.fine; Z.bad = slow ? Z.bad + (av > 28 ? 2 : 1) : 0; Z.good = slow ? 0 : Z.good + 1;
+  if (Z.good >= 25 && fine < 1 && Z.up < 2) { Z.up = 1; Z.good = 0; Z.wait = 1; view.fine = Math.min(1, fine * 1.15); view.size(); return; }
+  if (Z.bad < 2 || Z.fail > 1) return; Z.bad = 0; if (Z.up === 1) Z.up = 2; if (view.soften(clamp(Math.sqrt(16 / av), .72, .93))) { Z.was = { fine, av }; Z.wait = 1; }
+}
 function step(dt) {
   const play = playing() && screen() === 'play'; if (play && was !== S.room) { was = S.room; entered(); } if (!S.room) was = null; input.enable(play && !S.paused && document.body.dataset.veil !== '1'); const me = S.self; let b = null;
   if (play) {
@@ -57,4 +67,4 @@ let ok, bad; const ready = new Promise((a, b) => { ok = a; bad = b; });
 window.__game = { S, cam, G, view, input, ready, hold: false, icon, step: dt => { S.update(dt); step(dt); }, info() { const f = frames.slice(-90), av = f.reduce((a, b) => a + b, 0) / (f.length || 1), i = view.r.info.render; return { fps: Math.round(1000 / av), drawCalls: i.calls, triangles: i.triangles, cost: +(view.cost || 0).toFixed(2), ratio: view.ratio }; } };
 initSound(S); initHUD(S); const bar = document.getElementById('load'), load = k => { document.body.style.setProperty('--load', k.toFixed(3)); dispatchEvent(new CustomEvent('kitchen-load', { detail: k })); if (bar) bar.hidden = k >= 1; };
 initUI(S, { onPlay: () => { }, onHome: () => { }, setSens: v => { G.sens = v; } }); requestAnimationFrame(t => { last = t; tick(t); });
-loadAssets(k => load(Math.min(.97, k))).then(() => new Promise(r => setTimeout(r, 0))).then(async () => { view.init(); view.frame(0, { ...cam, play: false }); load(1); document.body.classList.add('ready'); ok(); }, e => { console.error(e); document.body.classList.add('failed'); dispatchEvent(new CustomEvent('kitchen-fail')); bad(e); });
+openStudio(); loadAssets(k => load(Math.min(.97, k))).then(() => new Promise(r => setTimeout(r, 0))).then(async () => { icons([...new Set(DISHES.flatMap(d => [d.id, ...d.parts.map(partKey)]))]); /* 點餐卡的小圖先拍好，客人進門時才不會頓 */ await view.init(); view.frame(0, { ...cam, play: false }); load(1); document.body.classList.add('ready'); ok(); hud.warm(); onLate(k => view.guest(k)); }, e => { console.error(e); document.body.classList.add('failed'); dispatchEvent(new CustomEvent('kitchen-fail')); bad(e); });
